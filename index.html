@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0E1F" />
+  <meta name="description" content="CHAKRA CORE: The Shinobi Trial of the AI PC – an anime-inspired game that teaches you how to pick the right AI laptop." />
+
+  <!-- Preconnect to Google Fonts CDN; will fall back to stack if offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <title>CHAKRA CORE: The Shinobi Trial of the AI PC</title>
+
+  <!-- Stylesheets (order matters: tokens first, then components) -->
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+
+  <style>
+    /* Inline critical CSS so the first paint is never blank */
+    body { background: #0A0E1F; }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ══════════════════════════════════════════════
+       GAME CANVAS  (all arena + gameplay rendering)
+  ══════════════════════════════════════════════ -->
+  <canvas id="game-canvas" role="img" aria-label="Chakra Core game arena"></canvas>
+
+  <!-- ══════════════════════════════════════════════
+       DOM OVERLAY  (HUD, subtitles, speech bubbles)
+  ══════════════════════════════════════════════ -->
+  <div id="dom-overlay" aria-live="polite" aria-atomic="true">
+
+    <!-- HUD -->
+    <header id="hud" role="banner">
+      <!-- Stage progress seals -->
+      <div id="hud-seals" role="progressbar"
+           aria-label="Stage progress" aria-valuemin="0" aria-valuemax="4">
+        <div class="hud-seal" aria-label="Stage 1"></div>
+        <div class="hud-seal" aria-label="Stage 2"></div>
+        <div class="hud-seal" aria-label="Stage 3"></div>
+        <div class="hud-seal" aria-label="Boss stage"></div>
+      </div>
+
+      <!-- Chakra energy bar -->
+      <div id="chakra-bar-wrap" title="Chakra energy">
+        <div id="chakra-bar"></div>
+      </div>
+
+      <!-- Controls -->
+      <nav id="hud-controls" aria-label="Game controls">
+        <button id="mute-btn"  class="hud-btn" aria-label="Mute audio"  aria-pressed="false" title="Mute">🔊</button>
+        <button id="voice-btn" class="hud-btn" aria-label="Toggle voice" aria-pressed="false" title="Voice on/off">🗣️</button>
+      </nav>
+    </header>
+
+    <!-- Dedicated Feedback Banner (Centered below HUD, 24-26px, never overlaps falling seals) -->
+    <div id="feedback-banner" role="alert" aria-live="assertive"></div>
+
+    <!-- Subtitle bar (always rendered, screen-reader accessible) -->
+    <div id="subtitle-bar" role="status" aria-live="polite" aria-label="Subtitle"></div>
+
+    <!-- Footer (always visible per spec) -->
+    <footer id="footer-label" aria-label="Disclaimer">
+      Fan-made competition demo. Illustrations, not real models. Not an official Intel product.
+    </footer>
+
+  </div><!-- /dom-overlay -->
+
+  <!-- ══════════════════════════════════════════════
+       AWAKEN SCREEN  (audio gate – shown first)
+  ══════════════════════════════════════════════ -->
+  <section id="awaken-screen" role="dialog"
+           aria-modal="true" aria-label="Tap to begin">
+
+    <div id="awaken-seal-ring" aria-hidden="true">
+      <!-- Procedural SVG seal symbol -->
+      <svg width="60" height="60" viewBox="0 0 60 60" fill="none"
+           xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Outer octagram -->
+        <polygon points="30,2 36,22 56,22 40,34 46,54 30,42 14,54 20,34 4,22 24,22"
+                 fill="none" stroke="#38D9FF" stroke-width="1.5" opacity="0.7"/>
+        <!-- Centre dot -->
+        <circle cx="30" cy="30" r="5" fill="#38D9FF"/>
+        <!-- Tomoe-like arms -->
+        <path d="M30,18 Q36,24 30,30 Q24,24 30,18Z" fill="#FF7A18" opacity="0.8"/>
+        <path d="M42,36 Q36,30 30,30 Q36,36 42,36Z" fill="#FF7A18" opacity="0.8"/>
+        <path d="M18,36 Q24,30 30,30 Q24,36 18,36Z" fill="#FF7A18" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <h1 id="awaken-title">
+      CHAKRA CORE<br/>
+      <span style="font-size:0.5em;color:rgba(255,255,255,0.6);letter-spacing:0.05em;font-family:'Rajdhani',sans-serif;">
+        The Shinobi Trial of the AI PC
+      </span>
+    </h1>
+
+    <button id="awaken-btn" class="seal-btn cyan"
+            aria-label="Tap to awaken and start the game">
+      ⚡ TAP TO AWAKEN
+    </button>
+
+    <!-- Quick mode: skip intro and all briefings -->
+    <button id="quick-mode-link" aria-label="Quick mode: skip intro">
+      ⏩ Quick Mode (skip intro)
+    </button>
+
+  </section><!-- /awaken-screen -->
+
+</div><!-- /app -->
+
+<!-- ES Module entry point -->
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>

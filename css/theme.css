@@ -1,0 +1,74 @@
+/* ============================================================
+   CHAKRA CORE – theme.css
+   Design token definitions.  One source of truth for colours,
+   typography, spacing.  No layout rules here.
+   ============================================================ */
+
+/* ---------- Self-hosted font fallbacks ---------- */
+/* Rajdhani 700 – UI font */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&family=Permanent+Marker&family=Noto+Serif+JP:wght@700&display=swap');
+
+/* Safe fallback stack if Google Fonts is unavailable (retail stores) */
+:root {
+  /* Colour tokens */
+  --ink-night:     #0A0E1F;
+  --chakra-cyan:   #38D9FF;
+  --flame-orange:  #FF7A18;
+  --intel-blue:    #0071C5;
+  --ember-crimson: #E63946;
+  --scroll-paper:  #F2E6C9;
+  --gold-seal:     #F5B83D;
+  --white:         #FFFFFF;
+  --black:         #000000;
+
+  /* Semantic aliases */
+  --color-bg:        var(--ink-night);
+  --color-primary:   var(--flame-orange);
+  --color-secondary: var(--chakra-cyan);
+  --color-danger:    var(--ember-crimson);
+  --color-success:   var(--chakra-cyan);
+  --color-surface:   #111827;
+
+  /* Typography */
+  --font-display:  'Permanent Marker', 'Segoe UI', Impact, sans-serif;
+  --font-ui:       'Rajdhani', 'Segoe UI', Arial, sans-serif;
+  --font-jp:       'Noto Serif JP', serif;
+
+  /* Spacing */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  40px;
+
+  /* Radius */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-pill:999px;
+
+  /* Z-index layers */
+  --z-arena:   0;
+  --z-game:    10;
+  --z-hud:     20;
+  --z-overlay: 30;
+  --z-tooltip: 40;
+
+  /* Transitions */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring:    cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-snap:      cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ---------- Reduced motion overrides ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ease-spring: linear;
+    --ease-snap:   linear;
+  }
+  *, *::before, *::after {
+    animation-duration:       0.01ms !important;
+    animation-iteration-count:1      !important;
+    transition-duration:      0.01ms !important;
+  }
+}

@@ -1,0 +1,602 @@
+/* ============================================================
+   CHAKRA CORE – ui.css
+   Layout, component styles, HUD, seal buttons, feedback banner.
+   ============================================================ */
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink-night);
+  color: var(--white);
+  font-family: var(--font-ui);
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
+/* ---------- Safe-area insets (notch / home indicator) ---------- */
+#app {
+  position: fixed;
+  inset: 0;
+  padding-top:    env(safe-area-inset-top,    0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left:   env(safe-area-inset-left,   0px);
+  padding-right:  env(safe-area-inset-right,  0px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* ---------- Main canvas ---------- */
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: var(--z-arena);
+  touch-action: none;
+}
+
+/* ---------- DOM overlay (HUD, subtitles, speech bubbles) ---------- */
+#dom-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-hud);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ---------- HUD ---------- */
+#hud {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  background: linear-gradient(to bottom, rgba(10,14,31,0.92), rgba(10,14,31,0.4) 75%, transparent);
+  min-height: 54px;
+}
+
+#hud-seals {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.hud-seal {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(56,217,255,0.4);
+  background: rgba(56,217,255,0.08);
+  transition: background 0.3s, border-color 0.3s;
+}
+.hud-seal.lit {
+  background: var(--chakra-cyan);
+  border-color: var(--chakra-cyan);
+  box-shadow: 0 0 10px var(--chakra-cyan);
+}
+
+#chakra-bar-wrap {
+  flex: 1;
+  margin: 0 var(--space-sm);
+  height: 10px;
+  background: rgba(255,255,255,0.12);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+#chakra-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--chakra-cyan), var(--flame-orange));
+  border-radius: var(--radius-pill);
+  transition: width 0.3s var(--ease-out-quart);
+  width: 0%;
+}
+
+#hud-controls {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.hud-btn {
+  pointer-events: auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.3);
+  background: rgba(10,14,31,0.7);
+  color: var(--white);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, background 0.2s;
+  position: relative;
+}
+.hud-btn::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+}
+.hud-btn:hover, .hud-btn:focus-visible {
+  border-color: var(--chakra-cyan);
+  background: rgba(56,217,255,0.15);
+  outline: 2px solid var(--chakra-cyan);
+  outline-offset: 2px;
+}
+.hud-btn.muted { border-color: var(--ember-crimson); }
+
+/* ---------- Dedicated Feedback Banner (Below HUD, Centered, 24-26px) ---------- */
+#feedback-banner {
+  position: absolute;
+  top: clamp(66px, 10vh, 88px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 520px);
+  background: rgba(10, 14, 31, 0.94);
+  border: 2px solid var(--chakra-cyan);
+  border-radius: var(--radius-md);
+  padding: 10px 18px;
+  font-family: var(--font-ui);
+  font-size: clamp(22px, 5vw, 26px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--white);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.8), 0 0 16px rgba(56,217,255,0.3);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+  transform: translateX(-50%) translateY(-6px);
+  z-index: var(--z-hud);
+}
+#feedback-banner.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+#feedback-banner.error {
+  border-color: var(--ember-crimson);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.8), 0 0 16px rgba(230,57,70,0.4);
+}
+
+/* ---------- Subtitle bar ---------- */
+#subtitle-bar {
+  position: absolute;
+  bottom: clamp(120px, 18vh, 145px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 440px;
+  width: 90%;
+  background: rgba(10,14,31,0.88);
+  border: 1px solid rgba(56,217,255,0.3);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: var(--z-hud);
+}
+#subtitle-bar.show { opacity: 1; }
+
+/* ---------- Interactive Clone Buttons Bar (Stage 1 Bottom Bar) ---------- */
+#clone-controls-bar {
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom, 14px));
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-evenly;
+  gap: clamp(8px, 2vw, 16px);
+  padding: 0 clamp(8px, 2vw, 20px);
+  pointer-events: auto;
+  z-index: var(--z-hud);
+}
+
+.stage-clone-btn {
+  flex: 1;
+  max-width: 170px;
+  min-height: 86px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.2);
+  background: rgba(10, 14, 31, 0.85);
+  backdrop-filter: blur(4px);
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.12s ease-out, border-color 0.15s, box-shadow 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: manipulation;
+}
+.stage-clone-btn:active, .stage-clone-btn.pressed {
+  transform: scale(0.92);
+}
+.stage-clone-btn .btn-key {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  font-size: 11px;
+  font-family: monospace;
+  color: rgba(255,255,255,0.4);
+}
+.stage-clone-btn .btn-name {
+  font-size: clamp(22px, 5.5vw, 26px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+.stage-clone-btn .btn-sub {
+  font-size: clamp(13px, 3.5vw, 16px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.stage-clone-btn .btn-tag {
+  font-size: 10px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 2px;
+}
+
+/* CPU styling */
+.stage-clone-btn.cpu-btn {
+  border-color: var(--flame-orange);
+  box-shadow: 0 4px 16px rgba(255,122,24,0.3);
+}
+.stage-clone-btn.cpu-btn .btn-name, .stage-clone-btn.cpu-btn .btn-sub {
+  color: #FFA450;
+}
+.stage-clone-btn.cpu-btn:active, .stage-clone-btn.cpu-btn.pressed {
+  background: rgba(255,122,24,0.35);
+  box-shadow: 0 0 24px rgba(255,122,24,0.8);
+}
+
+/* GPU styling */
+.stage-clone-btn.gpu-btn {
+  border-color: var(--intel-blue);
+  box-shadow: 0 4px 16px rgba(0,113,197,0.3);
+}
+.stage-clone-btn.gpu-btn .btn-name, .stage-clone-btn.gpu-btn .btn-sub {
+  color: #55B4FF;
+}
+.stage-clone-btn.gpu-btn:active, .stage-clone-btn.gpu-btn.pressed {
+  background: rgba(0,113,197,0.35);
+  box-shadow: 0 0 24px rgba(0,113,197,0.8);
+}
+
+/* NPU styling */
+.stage-clone-btn.npu-btn {
+  border-color: #9B51E0;
+  box-shadow: 0 4px 16px rgba(155,81,224,0.3);
+}
+.stage-clone-btn.npu-btn .btn-name, .stage-clone-btn.npu-btn .btn-sub {
+  color: #D69FFF;
+}
+.stage-clone-btn.npu-btn:active, .stage-clone-btn.npu-btn.pressed {
+  background: rgba(155,81,224,0.35);
+  box-shadow: 0 0 24px rgba(155,81,224,0.8);
+}
+
+/* ---------- Footer ---------- */
+#footer-label {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  pointer-events: none;
+  user-select: none;
+  z-index: 5;
+}
+
+/* ---------- Seal Button component ---------- */
+.seal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: 14px 28px;
+  min-height: 52px;
+  min-width: 140px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--flame-orange);
+  background: linear-gradient(135deg, rgba(255,122,24,0.2), rgba(255,122,24,0.06));
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-size: clamp(18px, 4.5vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.15s var(--ease-spring),
+    box-shadow 0.2s;
+  animation: sealGlow 2s ease-in-out infinite;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.seal-btn:hover {
+  transform: translateY(-2px) rotate(-0.5deg);
+  box-shadow: 0 0 20px rgba(255,122,24,0.6), 0 4px 16px rgba(0,0,0,0.4);
+}
+.seal-btn:active {
+  transform: scale(0.95);
+}
+.seal-btn:focus-visible {
+  outline: 3px solid var(--chakra-cyan);
+  outline-offset: 3px;
+}
+
+.seal-btn .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,122,24,0.4);
+  transform: scale(0);
+  animation: rippleAnim 0.5s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes sealGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(255,122,24,0.4);  }
+  50%       { box-shadow: 0 0 22px rgba(255,122,24,0.8); }
+}
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+.seal-btn.cyan {
+  border-color: var(--chakra-cyan);
+  background: linear-gradient(135deg, rgba(56,217,255,0.2), rgba(56,217,255,0.06));
+  animation: sealGlowCyan 2s ease-in-out infinite;
+}
+@keyframes sealGlowCyan {
+  0%, 100% { box-shadow: 0 0 8px rgba(56,217,255,0.4);  }
+  50%       { box-shadow: 0 0 22px rgba(56,217,255,0.8); }
+}
+
+/* ---------- Awaken screen ---------- */
+#awaken-screen {
+  position: absolute;
+  inset: 0;
+  background: var(--ink-night);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  z-index: var(--z-overlay);
+  transition: opacity 0.5s;
+}
+
+#awaken-seal-ring {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--chakra-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ringPulse 1.8s ease-in-out infinite;
+  position: relative;
+}
+#awaken-seal-ring::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 2px dashed rgba(56,217,255,0.4);
+  animation: ringSpinSlow 8s linear infinite;
+}
+@keyframes ringPulse {
+  0%, 100% { box-shadow: 0 0 10px var(--chakra-cyan), 0 0 30px rgba(56,217,255,0.3); }
+  50%       { box-shadow: 0 0 25px var(--chakra-cyan), 0 0 60px rgba(56,217,255,0.5); }
+}
+@keyframes ringSpinSlow {
+  to { transform: rotate(360deg); }
+}
+
+#awaken-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 8vw, 52px);
+  letter-spacing: 0.1em;
+  color: var(--chakra-cyan);
+  text-shadow: 0 0 20px var(--chakra-cyan);
+  text-align: center;
+  line-height: 1.1;
+}
+
+#quick-mode-link {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.5);
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+  pointer-events: auto;
+  background: none;
+  border: none;
+  font-family: var(--font-ui);
+  /* Minimum 44px touch target */
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px;
+  white-space: nowrap;
+}
+#quick-mode-link:hover { color: rgba(255,255,255,0.85); }
+#quick-mode-link:focus-visible { outline: 2px solid var(--chakra-cyan); }
+
+/* ---------- Stage cleared stamp ---------- */
+.stage-cleared {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 10vw, 68px);
+  color: var(--gold-seal);
+  letter-spacing: 0.15em;
+  text-shadow: 0 0 25px var(--gold-seal), 3px 3px 0 rgba(0,0,0,0.6);
+  transform-origin: center;
+  animation: stampIn 0.45s var(--ease-snap) forwards;
+}
+@keyframes stampIn {
+  from { transform: scale(2.4); opacity: 0; }
+  to   { transform: scale(1) rotate(-3deg); opacity: 1; }
+}
+
+/* ---------- Paper-scroll Speech Bubble ---------- */
+.speech-bubble {
+  position: relative;
+  background: var(--scroll-paper);
+  color: #1A1A1A;
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+  font-family: var(--font-ui);
+  font-size: clamp(17px, 4.2vw, 21px);
+  font-weight: 700;
+  max-width: min(92%, 460px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5), inset 0 0 20px rgba(180,140,80,0.15);
+  border: 2px solid #8B4513;
+  margin: 10px auto;
+  animation: bubblePop 0.3s var(--ease-spring) forwards;
+}
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 30px;
+  width: 0; height: 0;
+  border: 12px solid transparent;
+  border-top-color: var(--scroll-paper);
+  border-bottom: 0;
+  border-left: 0;
+}
+@keyframes bubblePop {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* ---------- Score Highlight Card ---------- */
+.score-badge-card {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(56,217,255,0.3);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin: 10px auto;
+  gap: 10px;
+}
+.score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.score-item .label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.score-item .val {
+  font-size: clamp(20px, 5.5vw, 28px);
+  font-weight: 800;
+  color: var(--gold-seal);
+}
+
+/* ---------- Scroll of Destiny animations ---------- */
+@keyframes unrollDown {
+  0% {
+    transform: scaleY(0.15);
+    opacity: 0;
+    transform-origin: top center;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+    transform-origin: top center;
+  }
+}
+
+/* ---------- Shinobi Character Idle Bob ---------- */
+@keyframes shinobiIdleBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.shinobi-char-wrap {
+  user-select: none;
+}
+
+/* ---------- Hidden sections must never intercept pointer events ---------- */
+.hidden {
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/* ---------- Mute / Voice buttons – expanded hit area to 44px without resizing visuals ---------- */
+/* (hit area already expanded via .hud-btn::before inset in the main .hud-btn rule above) */
+
+/* ---------- Character sprites on small screens: push down, scale down ---------- */
+@media (max-width: 430px) {
+  .shinobi-char-wrap.pos-top-left,
+  .shinobi-char-wrap.pos-top-right {
+    top: 90px !important;   /* below HUD + a bit of breathing room */
+    opacity: 0.78;
+    pointer-events: none;
+  }
+  .shinobi-char-wrap .shinobi-avatar-body {
+    width: 72px !important;
+    height: 82px !important;
+  }
+  /* Keep bubble readable but narrower */
+  .shinobi-char-wrap .shinobi-speech-bubble {
+    max-width: min(70vw, 200px) !important;
+    font-size: 11px !important;
+  }
+}
+
+/* ---------- Responsive landscape fix ---------- */
+@media (orientation: landscape) and (max-height: 520px) {
+  #hud { padding: 4px 12px; min-height: 44px; }
+  .seal-btn { padding: 8px 20px; min-height: 44px; font-size: 16px; }
+  #feedback-banner { top: 48px; font-size: 18px; padding: 4px 12px; }
+  #clone-controls-bar { bottom: 6px; }
+  .stage-clone-btn { min-height: 56px; padding: 4px; }
+  .stage-clone-btn .btn-name { font-size: 18px; }
+  .stage-clone-btn .btn-sub { font-size: 12px; }
+  .stage-clone-btn .btn-tag { display: none; }
+}
