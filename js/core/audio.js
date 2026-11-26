@@ -39,7 +39,13 @@ class AudioEngine {
     this._voiceGain.connect(this._master);
     this._master.connect(this._ctx.destination);
 
-    if (this._ctx.state === 'suspended') await this._ctx.resume();
+    if (this._ctx.state === 'suspended') {
+      try {
+        await Promise.race([this._ctx.resume(), new Promise(r => setTimeout(r, 250))]);
+      } catch (e) {
+        console.warn('AudioContext resume warning:', e);
+      }
+    }
   }
 
   get ready () { return !!this._ctx; }

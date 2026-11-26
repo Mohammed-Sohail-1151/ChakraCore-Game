@@ -13,6 +13,12 @@ export class ShelfArena {
     this.director = new AmbientDirector();
     this.t = 0;
 
+    // Preload cinematic anime background
+    this.bgImg = new Image();
+    this.bgLoaded = false;
+    this.bgImg.src = 'assets/art/market_bg.webp';
+    this.bgImg.onload = () => { this.bgLoaded = true; };
+
     // Bokeh warm light circles
     this.bokeh = Array.from({ length: 14 }, () => ({
       x: Math.random(),
@@ -45,14 +51,26 @@ export class ShelfArena {
   }
 
   render(ctx, w, h) {
-    // 1. Warm Shop Interior Gradient
-    const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#15101E');   // Dark shop ceiling
-    bg.addColorStop(0.4, '#241420'); // Warm amber-plum
-    bg.addColorStop(0.8, '#1A0E1A'); // Mahogany shelf depth
-    bg.addColorStop(1, '#0C0810');   // Base
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
+    if (this.bgLoaded && !perf.isLite) {
+      const imgAspect = this.bgImg.width / this.bgImg.height;
+      const canvasAspect = w / h;
+      let dw, dh, dx, dy;
+      if (canvasAspect > imgAspect) {
+        dw = w; dh = w / imgAspect; dx = 0; dy = (h - dh) / 2;
+      } else {
+        dh = h; dw = h * imgAspect; dx = (w - dw) / 2; dy = 0;
+      }
+      ctx.drawImage(this.bgImg, dx, dy, dw, dh);
+    } else {
+      // 1. Warm Shop Interior Gradient
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, '#15101E');   // Dark shop ceiling
+      bg.addColorStop(0.4, '#241420'); // Warm amber-plum
+      bg.addColorStop(0.8, '#1A0E1A'); // Mahogany shelf depth
+      bg.addColorStop(1, '#0C0810');   // Base
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+    }
 
     // 2. Bokeh Warm Lights
     ctx.save();

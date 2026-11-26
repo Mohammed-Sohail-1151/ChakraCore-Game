@@ -18,6 +18,12 @@ export class ForestArena {
     this.director = new AmbientDirector();
     this.t = 0;
 
+    // Preload cinematic anime background
+    this.bgImg = new Image();
+    this.bgLoaded = false;
+    this.bgImg.src = 'assets/art/forest_bg.webp';
+    this.bgImg.onload = () => { this.bgLoaded = true; };
+
     // Procedural fireflies / chakra wisps
     this.wisps = Array.from({ length: 14 }, () => ({
       x: Math.random(),
@@ -64,59 +70,71 @@ export class ForestArena {
   render(ctx, w, h) {
     this.t = this.t || 0;
 
-    // 1. Sky Gradient (Dawn)
-    const sky = ctx.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, '#10142A');   // Dark morning ink
-    sky.addColorStop(0.4, '#1C284A'); // Indigo dawn
-    sky.addColorStop(0.7, '#6E4555'); // Soft rose
-    sky.addColorStop(1, '#D97E52');   // Apricot glow
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, w, h);
+    if (this.bgLoaded && !perf.isLite) {
+      const imgAspect = this.bgImg.width / this.bgImg.height;
+      const canvasAspect = w / h;
+      let dw, dh, dx, dy;
+      if (canvasAspect > imgAspect) {
+        dw = w; dh = w / imgAspect; dx = 0; dy = (h - dh) / 2;
+      } else {
+        dh = h; dw = h * imgAspect; dx = (w - dw) / 2; dy = 0;
+      }
+      ctx.drawImage(this.bgImg, dx, dy, dw, dh);
+    } else {
+      // 1. Sky Gradient (Dawn)
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, '#10142A');   // Dark morning ink
+      sky.addColorStop(0.4, '#1C284A'); // Indigo dawn
+      sky.addColorStop(0.7, '#6E4555'); // Soft rose
+      sky.addColorStop(1, '#D97E52');   // Apricot glow
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
 
-    // 2. Light Rays from canopy (disabled in lite tier)
-    if (perf.allowBlur) {
+      // 2. Light Rays from canopy (disabled in lite tier)
+      if (perf.allowBlur) {
+        ctx.save();
+        ctx.globalAlpha = 0.08 + Math.sin(this.t * 0.8) * 0.03;
+        const ray = ctx.createLinearGradient(w * 0.3, 0, w * 0.6, h);
+        ray.addColorStop(0, '#FFE8A3');
+        ray.addColorStop(1, 'transparent');
+        ctx.fillStyle = ray;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.1, 0);
+        ctx.lineTo(w * 0.35, 0);
+        ctx.lineTo(w * 0.8, h);
+        ctx.lineTo(w * 0.4, h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 3. Distant Mountains
       ctx.save();
-      ctx.globalAlpha = 0.08 + Math.sin(this.t * 0.8) * 0.03;
-      const ray = ctx.createLinearGradient(w * 0.3, 0, w * 0.6, h);
-      ray.addColorStop(0, '#FFE8A3');
-      ray.addColorStop(1, 'transparent');
-      ctx.fillStyle = ray;
+      ctx.fillStyle = '#1B243B';
       ctx.beginPath();
-      ctx.moveTo(w * 0.1, 0);
-      ctx.lineTo(w * 0.35, 0);
-      ctx.lineTo(w * 0.8, h);
-      ctx.lineTo(w * 0.4, h);
+      ctx.moveTo(0, h * 0.7);
+      ctx.lineTo(w * 0.25, h * 0.52);
+      ctx.lineTo(w * 0.55, h * 0.68);
+      ctx.lineTo(w * 0.85, h * 0.48);
+      ctx.lineTo(w, h * 0.65);
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
       ctx.closePath();
       ctx.fill();
       ctx.restore();
+
+      // 4. Tree Layer 1 (Far - Silhouette with slow sway)
+      const sway1 = Math.sin(this.t * 0.7) * 4;
+      this._drawTreeLayer(ctx, w, h, 0.72, 50, '#121A2D', sway1 * 0.4);
+
+      // 5. Tree Layer 2 (Mid)
+      const sway2 = Math.sin(this.t * 0.9 + 1) * 7;
+      this._drawTreeLayer(ctx, w, h, 0.78, 80, '#0C1424', sway2 * 0.7);
+
+      // 6. Tree Layer 3 (Foreground trunk frames)
+      const sway3 = Math.sin(this.t * 1.1 + 2) * 9;
+      this._drawForegroundTrunks(ctx, w, h, sway3);
     }
-
-    // 3. Distant Mountains
-    ctx.save();
-    ctx.fillStyle = '#1B243B';
-    ctx.beginPath();
-    ctx.moveTo(0, h * 0.7);
-    ctx.lineTo(w * 0.25, h * 0.52);
-    ctx.lineTo(w * 0.55, h * 0.68);
-    ctx.lineTo(w * 0.85, h * 0.48);
-    ctx.lineTo(w, h * 0.65);
-    ctx.lineTo(w, h);
-    ctx.lineTo(0, h);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-
-    // 4. Tree Layer 1 (Far - Silhouette with slow sway)
-    const sway1 = Math.sin(this.t * 0.7) * 4;
-    this._drawTreeLayer(ctx, w, h, 0.72, 50, '#121A2D', sway1 * 0.4);
-
-    // 5. Tree Layer 2 (Mid)
-    const sway2 = Math.sin(this.t * 0.9 + 1) * 7;
-    this._drawTreeLayer(ctx, w, h, 0.78, 80, '#0C1424', sway2 * 0.7);
-
-    // 6. Tree Layer 3 (Foreground trunk frames)
-    const sway3 = Math.sin(this.t * 1.1 + 2) * 9;
-    this._drawForegroundTrunks(ctx, w, h, sway3);
 
     // 7. Fireflies / Chakra Wisps
     ctx.save();

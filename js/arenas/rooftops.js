@@ -20,6 +20,12 @@ export class RooftopsArena {
     this.stormActive = false; // Toggled by Stage 2 during Wi-Fi storm
     this.stormTransition = 0; // 0 (clear dusk) -> 1 (dark storm)
 
+    // Preload cinematic anime background
+    this.bgImg = new Image();
+    this.bgLoaded = false;
+    this.bgImg.src = 'assets/art/rooftops_bg.webp';
+    this.bgImg.onload = () => { this.bgLoaded = true; };
+
     // Clouds
     this.clouds = Array.from({ length: 6 }, () => ({
       x: Math.random(),
@@ -54,75 +60,92 @@ export class RooftopsArena {
   }
 
   render(ctx, w, h) {
-    // 1. Sky Gradient: Dusk transitions to stormy purple-black
-    const sky = ctx.createLinearGradient(0, 0, 0, h);
-    if (this.stormTransition < 0.1) {
-      sky.addColorStop(0, '#0D1127');   // Twilight navy
-      sky.addColorStop(0.5, '#2D1B3E'); // Dusk violet
-      sky.addColorStop(0.85, '#6B2239'); // Ember glow
-      sky.addColorStop(1, '#9C3A2E');   // Horizon flare
+    if (this.bgLoaded && !perf.isLite) {
+      const imgAspect = this.bgImg.width / this.bgImg.height;
+      const canvasAspect = w / h;
+      let dw, dh, dx, dy;
+      if (canvasAspect > imgAspect) {
+        dw = w; dh = w / imgAspect; dx = 0; dy = (h - dh) / 2;
+      } else {
+        dh = h; dw = h * imgAspect; dx = (w - dw) / 2; dy = 0;
+      }
+      ctx.drawImage(this.bgImg, dx, dy, dw, dh);
+
+      if (this.stormTransition > 0.05) {
+        ctx.fillStyle = `rgba(5, 7, 17, ${this.stormTransition * 0.7})`;
+        ctx.fillRect(0, 0, w, h);
+      }
     } else {
-      const st = this.stormTransition;
-      // Interpolate to dark storm sky
-      sky.addColorStop(0, '#050711');
-      sky.addColorStop(0.5, `rgb(${Math.round(45 * (1 - st * 0.6))}, ${Math.round(27 * (1 - st * 0.6))}, ${Math.round(62 * (1 - st * 0.6))})`);
-      sky.addColorStop(0.85, `rgb(${Math.round(107 * (1 - st * 0.7))}, ${Math.round(34 * (1 - st * 0.7))}, ${Math.round(57 * (1 - st * 0.7))})`);
-      sky.addColorStop(1, `rgb(${Math.round(156 * (1 - st * 0.8))}, ${Math.round(58 * (1 - st * 0.8))}, ${Math.round(46 * (1 - st * 0.8))})`);
-    }
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, w, h);
+      // 1. Sky Gradient: Dusk transitions to stormy purple-black
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      if (this.stormTransition < 0.1) {
+        sky.addColorStop(0, '#0D1127');   // Twilight navy
+        sky.addColorStop(0.5, '#2D1B3E'); // Dusk violet
+        sky.addColorStop(0.85, '#6B2239'); // Ember glow
+        sky.addColorStop(1, '#9C3A2E');   // Horizon flare
+      } else {
+        const st = this.stormTransition;
+        // Interpolate to dark storm sky
+        sky.addColorStop(0, '#050711');
+        sky.addColorStop(0.5, `rgb(${Math.round(45 * (1 - st * 0.6))}, ${Math.round(27 * (1 - st * 0.6))}, ${Math.round(62 * (1 - st * 0.6))})`);
+        sky.addColorStop(0.85, `rgb(${Math.round(107 * (1 - st * 0.7))}, ${Math.round(34 * (1 - st * 0.7))}, ${Math.round(57 * (1 - st * 0.7))})`);
+        sky.addColorStop(1, `rgb(${Math.round(156 * (1 - st * 0.8))}, ${Math.round(58 * (1 - st * 0.8))}, ${Math.round(46 * (1 - st * 0.8))})`);
+      }
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
 
-    // 2. Big Moon (obscured during storm)
-    ctx.save();
-    const moonAlpha = Math.max(0.2, 1 - this.stormTransition * 0.75);
-    ctx.globalAlpha = moonAlpha;
-    const moonX = w * 0.78;
-    const moonY = h * 0.22;
-    const moonR = Math.min(w * 0.14, 55);
+      // 2. Big Moon (obscured during storm)
+      ctx.save();
+      const moonAlpha = Math.max(0.2, 1 - this.stormTransition * 0.75);
+      ctx.globalAlpha = moonAlpha;
+      const moonX = w * 0.78;
+      const moonY = h * 0.22;
+      const moonR = Math.min(w * 0.14, 55);
 
-    // Moon glow
-    ctx.fillStyle = 'rgba(255, 240, 200, 0.15)';
-    ctx.beginPath();
-    ctx.arc(moonX, moonY, moonR * 1.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Moon body
-    ctx.fillStyle = '#FFF5DD';
-    ctx.beginPath();
-    ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Subtle moon crater shadows
-    ctx.fillStyle = 'rgba(210, 195, 160, 0.25)';
-    ctx.beginPath();
-    ctx.arc(moonX - moonR * 0.3, moonY - moonR * 0.2, moonR * 0.35, 0, Math.PI * 2);
-    ctx.arc(moonX + moonR * 0.2, moonY + moonR * 0.3, moonR * 0.4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    // 3. Clouds & Rolling Thunderclouds
-    ctx.save();
-    this.clouds.forEach(c => {
-      const cx = c.x * w;
-      const cy = c.y * h;
-      ctx.fillStyle = this.stormActive ? 'rgba(15, 20, 35, 0.7)' : `rgba(180, 150, 190, ${c.alpha})`;
+      // Moon glow
+      ctx.fillStyle = 'rgba(255, 240, 200, 0.15)';
       ctx.beginPath();
-      ctx.ellipse(cx, cy, c.w, c.h, 0, 0, Math.PI * 2);
+      ctx.arc(moonX, moonY, moonR * 1.5, 0, Math.PI * 2);
       ctx.fill();
-    });
-    ctx.restore();
 
-    // 4. Distant Pagoda & Village Silhouettes
-    ctx.save();
-    ctx.fillStyle = '#0F1322';
-    this._drawDistantRooftops(ctx, w, h);
-    ctx.restore();
+      // Moon body
+      ctx.fillStyle = '#FFF5DD';
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+      ctx.fill();
 
-    // 5. Foreground Tile Rooftops (Tiled ridges)
-    ctx.save();
-    ctx.fillStyle = '#070A14';
-    this._drawForegroundRooftops(ctx, w, h);
-    ctx.restore();
+      // Subtle moon crater shadows
+      ctx.fillStyle = 'rgba(210, 195, 160, 0.25)';
+      ctx.beginPath();
+      ctx.arc(moonX - moonR * 0.3, moonY - moonR * 0.2, moonR * 0.35, 0, Math.PI * 2);
+      ctx.arc(moonX + moonR * 0.2, moonY + moonR * 0.3, moonR * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 3. Clouds & Rolling Thunderclouds
+      ctx.save();
+      this.clouds.forEach(c => {
+        const cx = c.x * w;
+        const cy = c.y * h;
+        ctx.fillStyle = this.stormActive ? 'rgba(15, 20, 35, 0.7)' : `rgba(180, 150, 190, ${c.alpha})`;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, c.w, c.h, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+
+      // 4. Distant Pagoda & Village Silhouettes
+      ctx.save();
+      ctx.fillStyle = '#0F1322';
+      this._drawDistantRooftops(ctx, w, h);
+      ctx.restore();
+
+      // 5. Foreground Tile Rooftops (Tiled ridges)
+      ctx.save();
+      ctx.fillStyle = '#070A14';
+      this._drawForegroundRooftops(ctx, w, h);
+      ctx.restore();
+    }
 
     // 6. Swinging Hanging Lanterns
     ctx.save();

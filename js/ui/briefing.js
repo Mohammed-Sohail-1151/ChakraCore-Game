@@ -67,31 +67,32 @@ export class BriefingScroll {
         ${this.opts.goal}
       </p>
 
-      <div style="background: rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.1); padding: 10px 12px; border-radius: 8px; font-size: clamp(16px, 4vw, 18px); font-weight: 700; color: #2B2B2B; margin-bottom: 14px; line-height: 1.35;">
+      <div style="background: rgba(0,0,0,0.06); border: 1.5px solid rgba(139,90,43,0.3); padding: 12px 14px; border-radius: 8px; font-size: clamp(20px, 4.5vw, 22px); font-weight: 800; color: #1F150C; margin-bottom: 14px; line-height: 1.35;">
         ${this.opts.rule}
       </div>
 
-      <div style="font-size: 14px; color: #666; font-style: italic; margin-bottom: 18px; line-height: 1.3;">
+      <div style="font-size: 16px; color: #5A3818; font-style: italic; margin-bottom: 18px; line-height: 1.3; font-weight: 700;">
         💡 ${this.opts.tip}
       </div>
 
       <div style="display: flex; gap: 12px; justify-content: center; align-items: center;">
-        <button id="briefing-start-btn" class="seal-btn" style="padding: 12px 30px; min-height: 52px; font-size: 20px;">
+        <button id="briefing-start-btn" class="seal-btn" style="padding: 14px 32px; min-height: 56px; font-size: 22px;">
           START TRIAL ⚔️
         </button>
       </div>
-      <div id="briefing-timer-bar" style="position: absolute; bottom: 0; left: 0; height: 5px; background: #FF7A18; width: 100%; border-radius: 0 0 8px 8px;"></div>
+      <div id="briefing-timer-bar" style="position: absolute; bottom: 0; left: 0; height: 6px; background: linear-gradient(90deg, #FF7A18, #F5B83D); width: 100%; border-radius: 0 0 8px 8px;"></div>
     `;
 
-    // Skip button in top right
+    // Skip button in top right (min 20px, 48px touch target)
     this.skipBtn = document.createElement('button');
     this.skipBtn.innerHTML = 'SKIP ⏩';
     this.skipBtn.style.cssText = `
       position: absolute; top: clamp(14px, 3vh, 22px); right: clamp(14px, 3vw, 22px);
-      background: rgba(10, 14, 31, 0.88); border: 2px solid rgba(56, 217, 255, 0.6);
-      color: #fff; font-family: var(--font-ui); font-size: 14px; font-weight: 800;
-      padding: 8px 18px; border-radius: var(--radius-pill); cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+      background: rgba(16, 9, 28, 0.92); border: 2px solid rgba(245, 184, 61, 0.7);
+      color: #fff; font-family: var(--font-ui); font-size: 20px; font-weight: 800;
+      padding: 10px 22px; border-radius: var(--radius-pill); cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.6), 0 0 10px rgba(255,122,24,0.35);
+      min-height: 48px; backdrop-filter: blur(8px);
     `;
     this.skipBtn.addEventListener('click', () => this.dismiss());
 

@@ -17,10 +17,10 @@ export const THEME = {
   },
 
   characters: {
-    nar:  { name: 'Naruto',    color: '#FF7A18', accentColor: '#FFD700' },
-    kak:  { name: 'Kakashi',   color: '#A0A0A0', accentColor: '#38D9FF' },
-    shi:  { name: 'Shikamaru', color: '#6B8E23', accentColor: '#F5B83D' },
-    sas:  { name: 'Sasuke',    color: '#0071C5', accentColor: '#E63946' },
+    nar:  { name: 'Ren',        title: 'Shinobi Apprentice', color: '#FF7A18', accentColor: '#00A896', portrait: 'assets/art/portrait_hero.webp' },
+    kak:  { name: 'Master Jin', title: 'Lightning Sensei',   color: '#8892B0', accentColor: '#38D9FF', portrait: 'assets/art/portrait_sensei.webp' },
+    shi:  { name: 'Master Kyo', title: 'Tactical Mentor',    color: '#4E8752', accentColor: '#F5B83D', portrait: 'assets/art/portrait_mentor.webp' },
+    sas:  { name: 'Ryuto',      title: 'Arc Prodigy',        color: '#2B4C7E', accentColor: '#E63946', portrait: 'assets/art/portrait_rival.webp' },
   },
 
   paths: [

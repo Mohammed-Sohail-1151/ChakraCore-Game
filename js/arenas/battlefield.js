@@ -18,6 +18,12 @@ export class BattlefieldArena {
     this.director = new AmbientDirector();
     this.t = 0;
 
+    // Preload cinematic anime background
+    this.bgImg = new Image();
+    this.bgLoaded = false;
+    this.bgImg.src = 'assets/art/battlefield_bg.webp';
+    this.bgImg.onload = () => { this.bgLoaded = true; };
+
     // Drifting embers rising from the ground
     this.embers = Array.from({ length: 24 }, () => ({
       x: Math.random(),
@@ -61,21 +67,33 @@ export class BattlefieldArena {
   }
 
   render(ctx, w, h) {
-    // 1. Red-Orange Sky Gradient (Smoky Dusk)
-    const sky = ctx.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, '#16080E');   // Dark smoke charcoal
-    sky.addColorStop(0.35, '#3A0C16'); // Deep crimson
-    sky.addColorStop(0.7, '#8C251C');  // Blood orange
-    sky.addColorStop(0.92, '#D9531E'); // Flaming horizon
-    sky.addColorStop(1, '#1A0C08');   // Scorched ground
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, w, h);
+    if (this.bgLoaded && !perf.isLite) {
+      const imgAspect = this.bgImg.width / this.bgImg.height;
+      const canvasAspect = w / h;
+      let dw, dh, dx, dy;
+      if (canvasAspect > imgAspect) {
+        dw = w; dh = w / imgAspect; dx = 0; dy = (h - dh) / 2;
+      } else {
+        dh = h; dw = h * imgAspect; dx = (w - dw) / 2; dy = 0;
+      }
+      ctx.drawImage(this.bgImg, dx, dy, dw, dh);
+    } else {
+      // 1. Red-Orange Sky Gradient (Smoky Dusk)
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, '#16080E');   // Dark smoke charcoal
+      sky.addColorStop(0.35, '#3A0C16'); // Deep crimson
+      sky.addColorStop(0.7, '#8C251C');  // Blood orange
+      sky.addColorStop(0.92, '#D9531E'); // Flaming horizon
+      sky.addColorStop(1, '#1A0C08');   // Scorched ground
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
 
-    // 2. Distant Smoky Mountains
-    ctx.save();
-    ctx.fillStyle = '#22080D';
-    this._drawScorchedHills(ctx, w, h);
-    ctx.restore();
+      // 2. Distant Smoky Mountains
+      ctx.save();
+      ctx.fillStyle = '#22080D';
+      this._drawScorchedHills(ctx, w, h);
+      ctx.restore();
+    }
 
     // 3. Broken Banners in the Ground
     ctx.save();

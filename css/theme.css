@@ -1,50 +1,67 @@
 /* ============================================================
    CHAKRA CORE – theme.css
-   Design token definitions.  One source of truth for colours,
-   typography, spacing.  No layout rules here.
+   Cinematic Anime Key-Art Style Design Tokens
+   Purple-violet dusk, glowing moon, orange rim lighting,
+   gold brush-stroke display, dark ink-clouds, metal-and-paper seals.
    ============================================================ */
 
-/* ---------- Self-hosted font fallbacks ---------- */
-/* Rajdhani 700 – UI font */
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&family=Permanent+Marker&family=Noto+Serif+JP:wght@700&display=swap');
+/* ---------- Google Fonts / Fallback Stack ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700;800&family=Permanent+Marker&family=Noto+Serif+JP:wght@700;900&display=swap');
 
-/* Safe fallback stack if Google Fonts is unavailable (retail stores) */
 :root {
-  /* Colour tokens */
-  --ink-night:     #0A0E1F;
-  --chakra-cyan:   #38D9FF;
-  --flame-orange:  #FF7A18;
-  --intel-blue:    #0071C5;
-  --ember-crimson: #E63946;
-  --scroll-paper:  #F2E6C9;
-  --gold-seal:     #F5B83D;
-  --white:         #FFFFFF;
-  --black:         #000000;
+  /* Cinematic Dusk Colour Palette */
+  --ink-night:        #080511;
+  --dusk-purple:      #180D2B;
+  --dusk-violet:      #2A1244;
+  --dusk-crimson:     #5C1D42;
+  --sunset-flame:     #BD4625;
 
-  /* Semantic aliases */
-  --color-bg:        var(--ink-night);
-  --color-primary:   var(--flame-orange);
-  --color-secondary: var(--chakra-cyan);
-  --color-danger:    var(--ember-crimson);
-  --color-success:   var(--chakra-cyan);
-  --color-surface:   #111827;
+  /* Accent & Lighting Tokens */
+  --flame-orange:     #FF7A18;
+  --orange-rim:       #FFA834;
+  --lantern-gold:     #FFB732;
+  --gold-seal:        #F5B83D;
+  --gold-brush:       #FFD269;
+  --chakra-cyan:      #38D9FF;
+  --teal-shinobi:     #00A896;
+  --intel-blue:       #0071C5;
+  --ember-crimson:    #E63946;
+  --scroll-paper:     #F4ECD8;
+  --white:            #FFFFFF;
+  --black:            #000000;
 
-  /* Typography */
-  --font-display:  'Permanent Marker', 'Segoe UI', Impact, sans-serif;
-  --font-ui:       'Rajdhani', 'Segoe UI', Arial, sans-serif;
-  --font-jp:       'Noto Serif JP', serif;
+  /* Semantic UI Tokens */
+  --color-bg:         var(--dusk-purple);
+  --color-surface:    rgba(24, 13, 43, 0.94);
+  --color-surface-ink:rgba(12, 7, 22, 0.96);
+  --color-primary:    var(--flame-orange);
+  --color-secondary:  var(--gold-seal);
+  --color-accent:     var(--teal-shinobi);
+  --color-danger:     var(--ember-crimson);
+  --color-border:     rgba(245, 184, 61, 0.6);
+
+  /* Typography (Minimum text 20px where specified) */
+  --font-display:     'Permanent Marker', 'Rajdhani', Impact, sans-serif;
+  --font-ui:          'Rajdhani', 'Segoe UI', Arial, sans-serif;
+  --font-kanji:       'Noto Serif JP', serif;
+
+  --text-base:        20px;
+  --text-md:          22px;
+  --text-lg:          26px;
+  --text-xl:          32px;
+  --text-title:       clamp(32px, 8vw, 56px);
 
   /* Spacing */
-  --space-xs:  4px;
-  --space-sm:  8px;
-  --space-md:  16px;
-  --space-lg:  24px;
-  --space-xl:  40px;
+  --space-xs:  6px;
+  --space-sm:  10px;
+  --space-md:  18px;
+  --space-lg:  28px;
+  --space-xl:  44px;
 
   /* Radius */
-  --radius-sm:  6px;
-  --radius-md:  12px;
-  --radius-lg:  20px;
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  22px;
   --radius-pill:999px;
 
   /* Z-index layers */

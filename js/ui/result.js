@@ -125,6 +125,14 @@ export class ScrollOfDestinyScene {
           </div>
         </div>
 
+        <!-- FINAL OVERLOOK CINEMATIC ART (Hero overlooking ancient guardian cliff at sunset) -->
+        <div style="margin-bottom: 16px; border-radius: 8px; overflow: hidden; border: 2px solid #8B5A2B; box-shadow: 0 4px 16px rgba(0,0,0,0.4); position: relative;">
+          <img src="assets/art/final_overlook_bg.webp" alt="Shinobi hero on cliff overlook above lantern village at sunset" style="width: 100%; height: auto; display: block; aspect-ratio: 16/9; object-fit: cover;" loading="lazy" />
+          <div style="background: rgba(42, 20, 8, 0.92); color: #F5EAD4; font-size: 11px; font-weight: 700; text-align: center; padding: 5px 8px; letter-spacing: 0.06em; border-top: 1px solid rgba(245, 184, 61, 0.4);">
+            Shinobi Overlook — Guardian Cliffs at Dusk • Illustration, not a real model
+          </div>
+        </div>
+
         <!-- SLAMMING RANK SEAL STAMP -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; background: rgba(139,90,43,0.08); border-radius: 10px; padding: 10px 14px;">
           <div>

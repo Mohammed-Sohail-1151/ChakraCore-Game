@@ -145,22 +145,23 @@ html, body {
   left: 50%;
   transform: translateX(-50%);
   width: min(92%, 520px);
-  background: rgba(10, 14, 31, 0.94);
-  border: 2px solid var(--chakra-cyan);
+  background: linear-gradient(180deg, rgba(28, 15, 46, 0.96), rgba(12, 7, 22, 0.98));
+  border: 2px solid var(--gold-seal);
   border-radius: var(--radius-md);
-  padding: 10px 18px;
+  padding: 12px 20px;
   font-family: var(--font-ui);
-  font-size: clamp(22px, 5vw, 26px);
-  font-weight: 700;
+  font-size: clamp(22px, 5.2vw, 26px);
+  font-weight: 800;
   line-height: 1.25;
   text-align: center;
   color: var(--white);
-  box-shadow: 0 8px 30px rgba(0,0,0,0.8), 0 0 16px rgba(56,217,255,0.3);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.85), 0 0 22px rgba(255,122,24,0.4);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s ease-out, transform 0.3s ease-out;
   transform: translateX(-50%) translateY(-6px);
   z-index: var(--z-hud);
+  backdrop-filter: blur(10px);
 }
 #feedback-banner.show {
   opacity: 1;
@@ -313,30 +314,32 @@ html, body {
   z-index: 5;
 }
 
-/* ---------- Seal Button component ---------- */
+/* ---------- Seal Button component (Metal-and-Paper Frame + Glossy Orange Glow) ---------- */
 .seal-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
   padding: 14px 28px;
-  min-height: 52px;
+  min-height: 54px;
   min-width: 140px;
   border-radius: var(--radius-md);
-  border: 2px solid var(--flame-orange);
-  background: linear-gradient(135deg, rgba(255,122,24,0.2), rgba(255,122,24,0.06));
-  color: var(--white);
+  border: 2px solid rgba(245, 184, 61, 0.85);
+  background: linear-gradient(180deg, rgba(255, 160, 50, 0.42) 0%, rgba(255, 122, 24, 0.30) 48%, rgba(180, 55, 10, 0.38) 52%, rgba(120, 25, 5, 0.48) 100%);
+  color: #FFFDF8;
   font-family: var(--font-ui);
-  font-size: clamp(18px, 4.5vw, 22px);
-  font-weight: 700;
+  font-size: clamp(20px, 4.8vw, 24px);
+  font-weight: 800;
   letter-spacing: 0.08em;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
   cursor: pointer;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 0 20px rgba(255, 122, 24, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.4), inset 0 -1px 2px rgba(0, 0, 0, 0.6);
   transition:
     transform 0.15s var(--ease-spring),
     box-shadow 0.2s;
-  animation: sealGlow 2s ease-in-out infinite;
+  animation: sealGlow 2.4s ease-in-out infinite;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
@@ -344,28 +347,40 @@ html, body {
 
 .seal-btn:hover {
   transform: translateY(-2px) rotate(-0.5deg);
-  box-shadow: 0 0 20px rgba(255,122,24,0.6), 0 4px 16px rgba(0,0,0,0.4);
+  box-shadow: 0 0 28px rgba(255,122,24,0.85), 0 6px 20px rgba(0,0,0,0.6), inset 0 1px 2px rgba(255,255,255,0.6);
 }
 .seal-btn:active {
   transform: scale(0.95);
 }
 .seal-btn:focus-visible {
-  outline: 3px solid var(--chakra-cyan);
+  outline: 3px solid var(--gold-seal);
   outline-offset: 3px;
+}
+
+.seal-btn.secondary {
+  border: 1.5px solid rgba(245, 184, 61, 0.55);
+  background: linear-gradient(180deg, rgba(38, 20, 60, 0.88) 0%, rgba(18, 10, 32, 0.94) 100%);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  color: #F4ECD8;
+  animation: none;
+}
+.seal-btn.secondary:hover {
+  border-color: rgba(245, 184, 61, 0.85);
+  box-shadow: 0 0 18px rgba(245, 184, 61, 0.4), 0 4px 15px rgba(0, 0, 0, 0.7);
 }
 
 .seal-btn .ripple {
   position: absolute;
   border-radius: 50%;
-  background: rgba(255,122,24,0.4);
+  background: rgba(255,122,24,0.45);
   transform: scale(0);
   animation: rippleAnim 0.5s ease-out forwards;
   pointer-events: none;
 }
 
 @keyframes sealGlow {
-  0%, 100% { box-shadow: 0 0 8px rgba(255,122,24,0.4);  }
-  50%       { box-shadow: 0 0 22px rgba(255,122,24,0.8); }
+  0%, 100% { box-shadow: 0 0 12px rgba(255,122,24,0.45), inset 0 1px 1px rgba(255,255,255,0.4);  }
+  50%       { box-shadow: 0 0 26px rgba(255,122,24,0.85), inset 0 1px 2px rgba(255,255,255,0.6); }
 }
 @keyframes rippleAnim {
   to { transform: scale(4); opacity: 0; }
@@ -373,19 +388,19 @@ html, body {
 
 .seal-btn.cyan {
   border-color: var(--chakra-cyan);
-  background: linear-gradient(135deg, rgba(56,217,255,0.2), rgba(56,217,255,0.06));
-  animation: sealGlowCyan 2s ease-in-out infinite;
+  background: linear-gradient(180deg, rgba(56, 217, 255, 0.35) 0%, rgba(0, 113, 197, 0.28) 50%, rgba(8, 40, 80, 0.45) 100%);
+  animation: sealGlowCyan 2.4s ease-in-out infinite;
 }
 @keyframes sealGlowCyan {
-  0%, 100% { box-shadow: 0 0 8px rgba(56,217,255,0.4);  }
-  50%       { box-shadow: 0 0 22px rgba(56,217,255,0.8); }
+  0%, 100% { box-shadow: 0 0 12px rgba(56,217,255,0.45);  }
+  50%       { box-shadow: 0 0 26px rgba(56,217,255,0.85); }
 }
 
-/* ---------- Awaken screen ---------- */
+/* ---------- Awaken screen (Purple-Violet Dusk + Glowing Moon Ring) ---------- */
 #awaken-screen {
   position: absolute;
   inset: 0;
-  background: var(--ink-night);
+  background: radial-gradient(circle at 50% 32%, #2A1244 0%, #180D2B 55%, #080511 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -396,27 +411,28 @@ html, body {
 }
 
 #awaken-seal-ring {
-  width: 120px;
-  height: 120px;
+  width: 130px;
+  height: 130px;
   border-radius: 50%;
-  border: 3px solid var(--chakra-cyan);
+  border: 3px solid var(--gold-seal);
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: ringPulse 1.8s ease-in-out infinite;
+  animation: ringPulse 2s ease-in-out infinite;
   position: relative;
+  background: radial-gradient(circle, rgba(255, 122, 24, 0.25) 0%, transparent 70%);
 }
 #awaken-seal-ring::before {
   content: '';
   position: absolute;
   inset: 8px;
   border-radius: 50%;
-  border: 2px dashed rgba(56,217,255,0.4);
-  animation: ringSpinSlow 8s linear infinite;
+  border: 2px dashed rgba(245, 184, 61, 0.5);
+  animation: ringSpinSlow 10s linear infinite;
 }
 @keyframes ringPulse {
-  0%, 100% { box-shadow: 0 0 10px var(--chakra-cyan), 0 0 30px rgba(56,217,255,0.3); }
-  50%       { box-shadow: 0 0 25px var(--chakra-cyan), 0 0 60px rgba(56,217,255,0.5); }
+  0%, 100% { box-shadow: 0 0 16px var(--gold-seal), 0 0 35px rgba(255,122,24,0.4); }
+  50%       { box-shadow: 0 0 32px var(--gold-seal), 0 0 70px rgba(255,122,24,0.65); }
 }
 @keyframes ringSpinSlow {
   to { transform: rotate(360deg); }
@@ -424,36 +440,42 @@ html, body {
 
 #awaken-title {
   font-family: var(--font-display);
-  font-size: clamp(32px, 8vw, 52px);
-  letter-spacing: 0.1em;
-  color: var(--chakra-cyan);
-  text-shadow: 0 0 20px var(--chakra-cyan);
+  font-size: clamp(28px, 7.5vw, 48px);
+  letter-spacing: 0.04em;
+  color: var(--gold-brush);
+  text-shadow: 0 0 25px rgba(245, 184, 61, 0.7), 0 4px 12px rgba(0,0,0,0.9);
   text-align: center;
-  line-height: 1.1;
+  line-height: 1.18;
+  max-width: 94%;
 }
 
 #quick-mode-link {
   position: absolute;
-  bottom: 20px;
+  bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  color: rgba(255,255,255,0.5);
-  font-size: 14px;
-  text-decoration: underline;
+  color: rgba(255,235,190,0.85);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
   pointer-events: auto;
-  background: none;
-  border: none;
+  background: rgba(20, 10, 35, 0.85);
+  border: 1.5px solid rgba(245, 184, 61, 0.45);
+  border-radius: var(--radius-pill);
   font-family: var(--font-ui);
-  /* Minimum 44px touch target */
-  min-height: 44px;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
-  padding: 0 16px;
+  gap: 6px;
+  padding: 8px 22px;
   white-space: nowrap;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+  transition: all 0.2s;
 }
-#quick-mode-link:hover { color: rgba(255,255,255,0.85); }
-#quick-mode-link:focus-visible { outline: 2px solid var(--chakra-cyan); }
+#quick-mode-link:hover { color: #FFF; border-color: var(--gold-seal); box-shadow: 0 0 14px rgba(255,122,24,0.4); }
+#quick-mode-link:focus-visible { outline: 2px solid var(--gold-seal); }
 
 /* ---------- Stage cleared stamp ---------- */
 .stage-cleared {
@@ -577,6 +599,12 @@ html, body {
     top: 90px !important;   /* below HUD + a bit of breathing room */
     opacity: 0.78;
     pointer-events: none;
+  }
+  #path-select-screen .shinobi-char-wrap.pos-top-left {
+    top: 12px !important;
+    left: 12px !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
   }
   .shinobi-char-wrap .shinobi-avatar-body {
     width: 72px !important;
