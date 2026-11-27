@@ -1496,6 +1496,27 @@ html, body {
   user-select: none;
 }
 
+/* ---------- Hide HUD and character sprites during awaken + intro screens ---------- */
+/* Awaken screen: HUD should not be visible (stage pill, avatar, controls) */
+#app:has(#awaken-screen:not(.hidden)) #hud {
+  visibility: hidden;
+  pointer-events: none;
+}
+/* Intro cinematic: HUD and all character sprites must be hidden behind the canvas */
+#app:has(#intro-overlay) #hud {
+  visibility: hidden;
+  pointer-events: none;
+}
+#app:has(#intro-overlay) .shinobi-char-wrap {
+  display: none !important;
+}
+
+/* Desktop sizing for character sprite (without media query constraint) */
+.shinobi-char-wrap .shinobi-avatar-body {
+  max-width: 110px;
+  max-height: 125px;
+}
+
 /* ---------- Hidden sections must never intercept pointer events ---------- */
 .hidden {
   pointer-events: none !important;
