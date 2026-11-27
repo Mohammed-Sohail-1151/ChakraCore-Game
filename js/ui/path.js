@@ -31,6 +31,8 @@ export class PathSelectScene {
   }
 
   _createDOM() {
+    document.querySelectorAll('#path-select-screen').forEach(el => el.remove());
+
     this.container = document.createElement('section');
     this.container.id = 'path-select-screen';
     this.container.setAttribute('aria-label', 'Select Shinobi Path and Priority');
@@ -38,9 +40,9 @@ export class PathSelectScene {
       position: absolute; inset: 0; z-index: var(--z-overlay);
       background: radial-gradient(circle at 50% 28%, #2A1244 0%, #180D2B 65%, #080511 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-      padding: clamp(140px, 18vh, 160px) clamp(16px, 4vw, 24px) clamp(24px, 4vh, 40px);
+      padding: max(env(safe-area-inset-top), 20px) clamp(12px, 3vw, 20px) max(env(safe-area-inset-bottom), 24px);
       overflow-y: auto; -webkit-overflow-scrolling: touch;
-      animation: fadeIn 0.4s ease-out;
+      animation: fadeIn 0.4s ease-out; box-sizing: border-box;
     `;
 
     // Header title
@@ -61,7 +63,7 @@ export class PathSelectScene {
     `;
 
     const pathGrid = document.createElement('div');
-    pathGrid.style.cssText = 'display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%;';
+    pathGrid.style.cssText = 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; box-sizing: border-box;';
 
     THEME.paths.forEach(p => {
       const btn = document.createElement('button');
@@ -69,13 +71,13 @@ export class PathSelectScene {
       btn.dataset.id = p.id;
       btn.setAttribute('aria-pressed', p.id === this.selectedPath ? 'true' : 'false');
       btn.style.cssText = `
-        display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+        display: flex; align-items: center; gap: 8px; padding: 10px 10px; box-sizing: border-box; width: 100%;
         background: ${p.id === this.selectedPath ? 'linear-gradient(180deg, rgba(255, 122, 24, 0.35), rgba(120, 35, 5, 0.5))' : 'rgba(24, 13, 40, 0.7)'};
         border: 2px solid ${p.id === this.selectedPath ? 'var(--gold-seal)' : 'rgba(245, 184, 61, 0.35)'};
         box-shadow: ${p.id === this.selectedPath ? '0 0 18px rgba(255,122,24,0.6)' : 'none'};
         border-radius: var(--radius-md); color: #FFF; cursor: pointer;
-        font-family: var(--font-ui); font-size: clamp(20px, 4.5vw, 22px); font-weight: 800;
-        transition: all 0.2s; min-height: 56px; text-align: left;
+        font-family: var(--font-ui); font-size: clamp(17px, 4vw, 20px); font-weight: 800;
+        transition: all 0.2s; min-height: 52px; text-align: left;
       `;
       btn.innerHTML = `<span style="font-size: 24px;">${p.icon}</span> <span>${p.label}</span>`;
       btn.addEventListener('click', () => {
@@ -143,9 +145,7 @@ export class PathSelectScene {
     confirmBtn.className = 'seal-btn';
     confirmBtn.id = 'path-confirm-btn';
     confirmBtn.innerHTML = `📜 COMMENCE TRIAL ➔`;
-    confirmBtn.style.cssText = 'width: 100%; max-width: 460px; min-height: 56px; font-size: 22px; margin-top: 6px;';
-    confirmBtn.addEventListener('click', () => this._onConfirm());
-    this.container.appendChild(confirmBtn);
+    confirmBtn.style.cssText = 'width: 100%; max-width: 460px; min-height: 54px; font-size: 20px; margin: 8px 0 16px 0;';
     confirmBtn.addEventListener('click', () => this._onConfirm());
     this.container.appendChild(confirmBtn);
 

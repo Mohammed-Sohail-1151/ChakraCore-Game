@@ -28,21 +28,24 @@ export class BriefingScroll {
   }
 
   _createDOM() {
+    document.querySelectorAll('#briefing-wrap').forEach(el => el.remove());
+
     this.wrap = document.createElement('div');
     this.wrap.id = 'briefing-wrap';
     this.wrap.setAttribute('role', 'dialog');
     this.wrap.setAttribute('aria-label', `${this.opts.stageNum}: ${this.opts.title}`);
     this.wrap.style.cssText = `
-      position: absolute; inset: 0; z-index: var(--z-overlay);
-      background: rgba(10, 6, 22, 0.86); backdrop-filter: blur(6px);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: max(env(safe-area-inset-top), 16px) clamp(12px, 3.5vw, 24px) max(env(safe-area-inset-bottom), 16px);
-      box-sizing: border-box; animation: fadeIn 0.3s ease-out;
+      position: absolute; inset: 0; z-index: var(--z-modal);
+      background: rgba(10, 6, 22, 0.88); backdrop-filter: blur(8px);
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: max(env(safe-area-inset-top), 14px) clamp(10px, 3vw, 20px) max(env(safe-area-inset-bottom), 14px);
+      overflow-y: auto; box-sizing: border-box; animation: fadeIn 0.3s ease-out;
     `;
 
     // Realistic scroll container with wooden rollers and parchment
     this.scroll = document.createElement('div');
     this.scroll.className = 'briefing-scroll-shell';
+    this.scroll.style.margin = 'max(env(safe-area-inset-top, 0px) + 50px, 60px) auto 20px auto';
 
     this.scroll.innerHTML = `
       <!-- Top Wooden Roller with Gold Caps -->

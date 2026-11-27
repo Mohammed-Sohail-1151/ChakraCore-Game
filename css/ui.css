@@ -711,8 +711,8 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: max(env(safe-area-inset-top), 16px) clamp(14px, 4vw, 24px) max(env(safe-area-inset-bottom), 16px);
+  justify-content: flex-start;
+  padding: max(env(safe-area-inset-top), 24px) clamp(12px, 3vw, 20px) max(env(safe-area-inset-bottom), 24px);
   overflow-y: auto;
   box-sizing: border-box;
   animation: fadeIn 0.35s ease-out;
@@ -724,6 +724,7 @@ html, body {
   flex-direction: column;
   align-items: center;
   text-align: center;
+  margin: auto 0;
 }
 
 .mission-complete-title {
@@ -809,6 +810,7 @@ html, body {
 .rewards-stats-grid {
   display: flex;
   justify-content: space-around;
+  flex-wrap: wrap;
   border-top: 1.5px solid rgba(255, 255, 255, 0.15);
   padding-top: 10px;
   gap: 8px;
@@ -818,22 +820,27 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: 80px;
+  flex: 1 1 80px;
 }
 
 .rewards-stat-col .stat-lbl {
   font-family: var(--font-ui);
-  font-size: 20px;
+  font-size: 15px;
   font-weight: 700;
   color: rgba(255,255,255,0.65);
   letter-spacing: 0.05em;
+  white-space: nowrap;
 }
 
 .rewards-stat-col .stat-val {
   font-family: var(--font-ui);
-  font-size: clamp(20px, 4.8vw, 24px);
+  font-size: clamp(16px, 4vw, 20px);
   font-weight: 800;
   color: #FFF;
   margin-top: 2px;
+  white-space: normal;
+  text-align: center;
 }
 
 /* Shinobi Lesson Card */
@@ -1083,55 +1090,67 @@ html, body {
 /* ---------- Character sprites on small screens: push down, scale down ---------- */
 @media (max-width: 480px) {
   #hud {
-    padding: max(env(safe-area-inset-top), 6px) max(env(safe-area-inset-right), 8px) 6px max(env(safe-area-inset-left), 8px);
-    gap: 4px;
+    padding: max(env(safe-area-inset-top), 6px) max(env(safe-area-inset-right), 6px) 6px max(env(safe-area-inset-left), 6px);
+    gap: 3px;
+    width: 100%;
+    box-sizing: border-box;
   }
   .hud-profile-frame {
-    gap: 6px;
-    padding: 2px 8px 2px 2px;
+    gap: 5px;
+    padding: 2px 6px 2px 2px;
   }
   .hud-avatar-box {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
   .hud-stat-col {
-    min-width: 55px;
-    max-width: 90px;
+    min-width: 50px;
+    max-width: 80px;
     gap: 2px;
   }
   .hud-hero-name {
-    font-size: 15px;
+    font-size: 14px;
   }
   .hud-rank-label {
     display: none;
   }
   #chakra-bar-wrap {
-    height: 7px;
+    height: 6px;
   }
   .stage-counter-pill {
-    padding: 4px 8px;
-    gap: 3px;
-    font-size: 15px;
+    padding: 3px 6px;
+    gap: 2px;
+    font-size: 14px;
   }
   .stage-counter-pill .pill-prefix,
   .stage-counter-pill .pill-divider,
   .stage-counter-pill .pill-total {
-    font-size: 13px;
+    font-size: 12px;
   }
   .stage-counter-pill .pill-num {
-    font-size: 15px;
+    font-size: 14px;
   }
   .stage-counter-pill .pill-sep,
   .stage-counter-pill .pill-title {
     display: none;
   }
   #hud-controls {
-    gap: 4px;
+    gap: 3px;
   }
   .hud-seal-btn {
-    width: 36px;
-    height: 36px;
-    font-size: 16px;
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  /* Clear playfield during gameplay and path selection */
+  #path-select-screen .shinobi-char-wrap {
+    display: none !important;
+  }
+  .stage-active .shinobi-char-wrap,
+  #app:has(#clone-controls-bar) .shinobi-char-wrap {
+    display: none !important;
   }
 
   .shinobi-char-wrap.pos-top-left,
@@ -1139,12 +1158,6 @@ html, body {
     top: 90px !important;   /* below HUD + a bit of breathing room */
     opacity: 0.78;
     pointer-events: none;
-  }
-  #path-select-screen .shinobi-char-wrap.pos-top-left {
-    top: 12px !important;
-    left: 12px !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
   }
   .shinobi-char-wrap .shinobi-avatar-body {
     width: 72px !important;

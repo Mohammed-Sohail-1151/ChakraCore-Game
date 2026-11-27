@@ -63,8 +63,13 @@ export class ShadowCloneDefenseStage {
     // 2. Bind keyboard and screen tap controls
     this._bindControls();
 
-    // 3. Original SVG Shinobi Character (Naruto)
+    // 3. Original SVG Shinobi Character (Naruto) - clean up any stale avatars first
+    document.querySelectorAll('.shinobi-char-wrap').forEach(el => el.remove());
     this.char = new ShinobiCharacter({ charId: 'nar', position: 'top-left', scale: 0.75 });
+
+    // Hide footer label during gameplay to prevent overlapping controls
+    const fl = document.getElementById('footer-label');
+    if (fl) fl.style.display = 'none';
 
     // Opening character line
     setTimeout(() => {
@@ -74,6 +79,7 @@ export class ShadowCloneDefenseStage {
   }
 
   _createControlsDOM() {
+    document.querySelectorAll('#clone-controls-bar').forEach(el => el.remove());
     this.controlsBar = document.createElement('div');
     this.controlsBar.id = 'clone-controls-bar';
     this.controlsBar.setAttribute('role', 'group');
@@ -635,6 +641,8 @@ export class ShadowCloneDefenseStage {
     if (this.controlsBar && this.controlsBar.parentNode) {
       this.controlsBar.parentNode.removeChild(this.controlsBar);
     }
+    const fl = document.getElementById('footer-label');
+    if (fl) fl.style.display = '';
   }
 
   exit() {
