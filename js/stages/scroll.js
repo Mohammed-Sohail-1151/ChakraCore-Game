@@ -1,6 +1,8 @@
-// ============================================================
+﻿// ============================================================
 //  CHAKRA CORE – scroll.js
 //  Section 6: Stage 2 – Sealed Scroll Siege: Data Interceptor
+//  reskin: MissionCompleteOverlay
+import { MissionCompleteOverlay } from '../ui/stage-clear.js';
 //
 //  EDUCATIONAL PURPOSE:
 //  - On-Device AI keeps sensitive data (marksheets, resumes, personal photos)
@@ -591,87 +593,25 @@ export class SealedScrollSiegeStage {
   }
 
   _showVictoryBeat() {
-    const overlay = document.createElement('div');
-    overlay.id = 'stage2-victory-beat';
-    overlay.style.cssText = `
-      position: absolute; inset: 0; z-index: var(--z-overlay);
-      background: rgba(10, 14, 31, 0.95); backdrop-filter: blur(8px);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: clamp(14px, 3.5vw, 28px); animation: fadeIn 0.35s ease-out;
-    `;
-
-    let rank = 'Chunin Scout';
-    if (this.score >= 80) rank = 'Jonin Master';
-    else if (this.score < 50) rank = 'Genin Apprentice';
-
-    overlay.innerHTML = `
-      <div class="stage-cleared" style="margin-bottom: 2px;">
-        CLEARED!
-      </div>
-      <div style="font-size: 13px; font-weight: 800; color: var(--chakra-cyan); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 10px;">
-        STAGE 2: SEALED SCROLL SIEGE
-      </div>
-
-      <!-- PROMINENT SCORE DISPLAY -->
-      <div style="background: linear-gradient(135deg, rgba(255,122,24,0.18), rgba(56,217,255,0.18)); border: 2px solid var(--gold-seal); border-radius: 14px; padding: 14px 20px; width: min(94%, 440px); text-align: center; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.8), 0 0 20px rgba(245,184,61,0.35);">
-        <div style="font-size: 12px; font-weight: 800; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.12em;">
-          CHAKRA ENERGY SCORE
-        </div>
-        <div style="font-family: var(--font-display); font-size: clamp(34px, 9vw, 46px); color: var(--gold-seal); text-shadow: 0 0 20px var(--gold-seal); margin: 2px 0;">
-          ⚡ ${this.score} PTS
-        </div>
-        <div style="display: flex; justify-content: space-around; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 8px; margin-top: 6px;">
-          <div>
-            <div style="font-size: 11px; color: rgba(255,255,255,0.6);">LOCKED SECURE</div>
-            <div style="font-size: 16px; font-weight: 800; color: var(--chakra-cyan);">${this.locksClicked}</div>
-          </div>
-          <div>
-            <div style="font-size: 11px; color: rgba(255,255,255,0.6);">ACCURACY</div>
-            <div style="font-size: 16px; font-weight: 800; color: #FFF;">${this.correctCount} / ${this.totalScrolls}</div>
-          </div>
-          <div>
-            <div style="font-size: 11px; color: rgba(255,255,255,0.6);">SHINOBI RANK</div>
-            <div style="font-size: 16px; font-weight: 800; color: #FFA450;">${rank}</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Shikamaru Dialogue -->
-      <div class="speech-bubble" style="text-align: center; margin-bottom: 12px;">
-        <span style="color: #6B8E23;">Shikamaru:</span> “A plan beats a shiny box. When the storm cuts the internet, on-device features keep running.”
-      </div>
-
-      <!-- Shinobi Lesson End-Card -->
-      <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(56,217,255,0.3); border-radius: 12px; padding: 12px 16px; width: min(94%, 440px); text-align: center; margin-bottom: 16px;">
-        <div style="font-size: 12px; font-weight: 800; color: #FF7A18; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px;">
-          What this means for your PC:
-        </div>
-        <div style="font-size: clamp(16px, 4.4vw, 20px); font-weight: 800; color: #FFFFFF; line-height: 1.25; margin-bottom: 6px;">
-          “On-device AI keeps private work local and keeps working offline; cloud still has a place.”
-        </div>
-        <p style="font-size: 12px; color: rgba(255,255,255,0.8); line-height: 1.35; margin: 0;">
-          Some AI features run on your laptop. Whether a feature stays local depends on the app.
-        </p>
-      </div>
-
-      <!-- Continue Button -->
-      <button id="stage2-continue-btn" class="seal-btn cyan" style="font-size: clamp(18px, 4.5vw, 22px); padding: 12px 36px; min-height: 52px;">
-        CONTINUE TO MARKET ➔
-      </button>
-    `;
-
-    document.getElementById('app').appendChild(overlay);
-
-    overlay.querySelector('#stage2-continue-btn')?.addEventListener('click', () => {
-      audio.playSealStamp();
-      overlay.style.opacity = '0';
-      overlay.style.transition = 'opacity 0.25s';
-      setTimeout(() => {
-        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-        this.exit();
-        this.onComplete?.();
-      }, 260);
+    let rank = 'Chunin Scout'; let stars = 2;
+    if (this.score >= 80) { rank = 'Jonin Master'; stars = 3; }
+    else if (this.score < 50) { rank = 'Genin Apprentice'; stars = 1; }
+    new MissionCompleteOverlay({
+      stageNum: 'STAGE 2',
+      stageTitle: 'SEALED SCROLL SIEGE',
+      score: this.score,
+      stars,
+      stats: [
+        { label: 'LOCKED SECURE', val: String(this.locksClicked), color: '#38D9FF' },
+        { label: 'ACCURACY', val: `${this.correctCount} / ${this.totalScrolls}` },
+        { label: 'SHINOBI RANK', val: rank, color: '#FFA450' }
+      ],
+      lessonQuote: 'On-device AI keeps private work local and keeps working offline.',
+      lessonBody: 'Some AI features run on your laptop. Whether a feature stays local depends on the app.',
+      onNext: () => { this.exit(); this.onComplete?.(); },
+      onSkip: () => { this.exit(); this.onComplete?.(); }
     });
+        // end MissionCompleteOverlay
   }
 
   _cleanupControls() {

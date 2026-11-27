@@ -36,26 +36,58 @@
 
     <!-- HUD -->
     <header id="hud" role="banner">
-      <!-- Stage progress seals -->
-      <div id="hud-seals" role="progressbar"
-           aria-label="Stage progress" aria-valuemin="0" aria-valuemax="4">
-        <div class="hud-seal" aria-label="Stage 1"></div>
-        <div class="hud-seal" aria-label="Stage 2"></div>
-        <div class="hud-seal" aria-label="Stage 3"></div>
-        <div class="hud-seal" aria-label="Boss stage"></div>
+      <!-- Top Left: Character portrait with a chakra bar and level-style frame -->
+      <div id="hud-profile" class="hud-profile-frame" aria-label="Shinobi Profile">
+        <div class="hud-avatar-box">
+          <img src="assets/art/portrait_hero.webp" alt="Shinobi Apprentice Ren" class="hud-avatar-img" />
+          <div class="hud-avatar-border"></div>
+          <span class="hud-level-tag">LV.1</span>
+        </div>
+        <div class="hud-stat-col">
+          <div class="hud-name-row">
+            <span class="hud-hero-name">REN</span>
+            <span class="hud-rank-label">APPRENTICE</span>
+          </div>
+          <!-- Chakra energy bar -->
+          <div id="chakra-bar-wrap" title="Chakra energy" role="progressbar" aria-label="Chakra energy" aria-valuemin="0" aria-valuemax="100">
+            <div id="chakra-bar"></div>
+            <div class="chakra-glow-indicator"></div>
+          </div>
+        </div>
       </div>
 
-      <!-- Chakra energy bar -->
-      <div id="chakra-bar-wrap" title="Chakra energy">
-        <div id="chakra-bar"></div>
+      <!-- Top Centre: Stage counter pill -->
+      <div id="stage-counter-pill" class="stage-counter-pill" role="status" aria-label="Stage counter">
+        <span class="pill-prefix">STAGE</span>
+        <span id="current-stage-num" class="pill-num">1</span>
+        <span class="pill-divider">/</span>
+        <span class="pill-total">4</span>
+        <span id="current-stage-sep" class="pill-sep">•</span>
+        <span id="current-stage-title" class="pill-title">CLONE DEFENSE</span>
       </div>
 
-      <!-- Controls -->
+      <!-- Top Right: Pause and sound seals -->
       <nav id="hud-controls" aria-label="Game controls">
-        <button id="mute-btn"  class="hud-btn" aria-label="Mute audio"  aria-pressed="false" title="Mute">🔊</button>
-        <button id="voice-btn" class="hud-btn" aria-label="Toggle voice" aria-pressed="false" title="Voice on/off">🗣️</button>
+        <button id="pause-btn" class="hud-seal-btn" aria-label="Pause game" title="Pause">⏸️</button>
+        <button id="mute-btn"  class="hud-seal-btn" aria-label="Mute audio" aria-pressed="false" title="Mute">🔊</button>
+        <button id="voice-btn" class="hud-seal-btn" aria-label="Toggle voice" aria-pressed="false" title="Voice on/off">🗣️</button>
       </nav>
     </header>
+
+    <!-- Pause Modal Overlay -->
+    <div id="pause-modal" class="pause-overlay hidden" role="dialog" aria-modal="true" aria-label="Game Paused">
+      <div class="pause-scroll-card">
+        <div class="pause-header">
+          <span class="pause-kanji">休</span>
+          <h2>TRIAL PAUSED</h2>
+        </div>
+        <p class="pause-desc">Take a shinobi breath. The trial awaits your command.</p>
+        <div class="pause-actions">
+          <button id="pause-resume-btn" class="seal-btn">RESUME TRIAL ⚔️</button>
+          <button id="pause-restart-btn" class="seal-btn secondary">RESTART 🔄</button>
+        </div>
+      </div>
+    </div>
 
     <!-- Dedicated Feedback Banner (Centered below HUD, 24-26px, never overlaps falling seals) -->
     <div id="feedback-banner" role="alert" aria-live="assertive"></div>

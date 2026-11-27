@@ -33,14 +33,58 @@ let hudSeals    = [];
 let chakraBar   = null;
 let muteBtn     = null;
 let voiceBtn    = null;
+let pauseBtn    = null;
 let subtitleBar = null;
+let stageNumEl  = null;
+let stageTitleEl= null;
+let pauseModal  = null;
 
 function initHUD () {
-  hudSeals   = Array.from(document.querySelectorAll('.hud-seal'));
-  chakraBar  = document.getElementById('chakra-bar');
-  muteBtn    = document.getElementById('mute-btn');
-  voiceBtn   = document.getElementById('voice-btn');
-  subtitleBar = document.getElementById('subtitle-bar');
+  hudSeals     = Array.from(document.querySelectorAll('.hud-seal'));
+  chakraBar    = document.getElementById('chakra-bar');
+  muteBtn      = document.getElementById('mute-btn');
+  voiceBtn     = document.getElementById('voice-btn');
+  pauseBtn     = document.getElementById('pause-btn');
+  subtitleBar  = document.getElementById('subtitle-bar');
+  stageNumEl   = document.getElementById('current-stage-num');
+  stageTitleEl = document.getElementById('current-stage-title');
+  pauseModal   = document.getElementById('pause-modal');
+
+  // Pause seal button
+  pauseBtn?.addEventListener('click', () => {
+    audio.playTick();
+    const paused = engine.togglePause();
+    if (pauseModal) {
+      pauseModal.classList.toggle('hidden', !paused);
+    }
+    pauseBtn.textContent = paused ? '▶️' : '⏸️';
+    pauseBtn.title = paused ? 'Resume' : 'Pause';
+  });
+
+  // Pause modal buttons
+  document.getElementById('pause-resume-btn')?.addEventListener('click', () => {
+    audio.playSealStamp();
+    engine.togglePause(false);
+    pauseModal?.classList.add('hidden');
+    if (pauseBtn) {
+      pauseBtn.textContent = '⏸️';
+      pauseBtn.title = 'Pause';
+    }
+  });
+
+  document.getElementById('pause-restart-btn')?.addEventListener('click', () => {
+    audio.playSealStamp();
+    engine.togglePause(false);
+    pauseModal?.classList.add('hidden');
+    if (pauseBtn) {
+      pauseBtn.textContent = '⏸️';
+      pauseBtn.title = 'Pause';
+    }
+    state.score = 0;
+    state.stagesCleared = 0;
+    updateHUD(0, 0);
+    startPathSelect();
+  });
 
   muteBtn?.addEventListener('click', () => {
     const m = audio.toggleMute();
@@ -61,6 +105,11 @@ function initHUD () {
       showSubtitle(e.detail.text, e.detail.duration || 3000);
     }
   });
+}
+
+export function setStageCounter (num, title) {
+  if (stageNumEl) stageNumEl.textContent = String(num);
+  if (stageTitleEl) stageTitleEl.textContent = title;
 }
 
 export function updateHUD (scoreRatio = 0, stagesCleared = 0) {
@@ -166,6 +215,7 @@ function showBriefingStage1() {
 }
 
 function startStage1() {
+  setStageCounter(1, 'CLONE DEFENSE');
   audio.startMusic('forest');
   const stage1 = new ShadowCloneDefenseStage(async () => {
     await leafSwirlWipe(600);
@@ -196,6 +246,7 @@ function showBriefingStage2() {
 }
 
 function startStage2() {
+  setStageCounter(2, 'SCROLL SIEGE');
   audio.startMusic('rooftops');
   const stage2 = new SealedScrollSiegeStage(async () => {
     await leafSwirlWipe(600);
@@ -231,6 +282,7 @@ function showBriefingStage3() {
 }
 
 function startStage3() {
+  setStageCounter(3, 'SHELF HUNT');
   audio.startMusic('forest');
   const stage3 = new SharinganShelfHuntStage(async () => {
     await redSkyFlash(650);
@@ -261,6 +313,7 @@ function showBriefingBoss() {
 }
 
 function startBossStage() {
+  setStageCounter(4, 'BOSS TRIAL');
   audio.startMusic('boss');
   const boss = new BossStage(async () => {
     await whiteFlashSmoke(700);
@@ -273,6 +326,7 @@ function startBossStage() {
    FINALE: Scroll of Destiny & Recommendations
    ════════════════════════════════════════════════════════════ */
 function startScrollOfDestiny() {
+  setStageCounter('★', 'DESTINY');
   updateHUD(1.0, 4);
   const destiny = new ScrollOfDestinyScene(() => {
     // Reset state on Play Again

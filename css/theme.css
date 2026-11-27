@@ -70,6 +70,7 @@
   --z-hud:     20;
   --z-overlay: 30;
   --z-tooltip: 40;
+  --z-modal:   600;
 
   /* Transitions */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);

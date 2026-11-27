@@ -79,7 +79,17 @@ export class ForestArena {
       } else {
         dh = h; dw = h * imgAspect; dx = (w - dw) / 2; dy = 0;
       }
-      ctx.drawImage(this.bgImg, dx, dy, dw, dh);
+      const driftX = Math.sin(this.t * 0.08) * 6;
+      const driftY = Math.cos(this.t * 0.055) * 4;
+      ctx.drawImage(this.bgImg, dx + driftX, dy + driftY, dw, dh);
+      // Vignette
+      if (!perf.isLite) {
+        const vig = ctx.createRadialGradient(w*0.5, h*0.5, h*0.25, w*0.5, h*0.5, h*0.85);
+        vig.addColorStop(0, 'transparent');
+        vig.addColorStop(1, 'rgba(6, 3, 14, 0.7)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, w, h);
+      }
     } else {
       // 1. Sky Gradient (Dawn)
       const sky = ctx.createLinearGradient(0, 0, 0, h);

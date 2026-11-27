@@ -1,4 +1,4 @@
-// ============================================================
+﻿// ============================================================
 //  CHAKRA CORE – shelf.js (Gameplay)
 //  Section 6: Stage 3 – Sharingan Shelf Hunt (~35 seconds)
 //
@@ -8,6 +8,8 @@
 //  - Revealing specs: processor name, NPU TOPS, graphics
 //  - Tap laptop to "bag" it (must find 2 matching laptops)
 //  - Mission adapted to chosen path (e.g. Creator/Gamer adds "and strong graphics")
+// reskin: MissionCompleteOverlay
+import { MissionCompleteOverlay } from '../ui/stage-clear.js';
 //  - Wrong bag triggers genjutsu shimmer & explanation
 //  - 25-second timer ring, early finish gives bonus chakra
 //  - Mandatory label on every card: "Illustration, not a real model."
@@ -488,86 +490,25 @@ export class SharinganShelfHuntStage {
   }
 
   _showVictoryBeat(timeBonus = 0) {
-    const overlay = document.createElement('div');
-    overlay.id = 'stage3-victory-beat';
-    overlay.style.cssText = `
-      position: absolute; inset: 0; z-index: var(--z-overlay);
-      background: rgba(10, 14, 31, 0.94); backdrop-filter: blur(8px);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: clamp(14px, 3.5vw, 28px); animation: fadeIn 0.35s ease-out;
-    `;
-
-    let rank = 'Chunin Scout';
-    if (this.score >= 50) rank = 'Jonin Master';
-    else if (this.score < 30) rank = 'Genin Apprentice';
-
-    overlay.innerHTML = `
-      <div class="stage-cleared" style="margin-bottom: 2px;">
-        CLEARED!
-      </div>
-      <div style="font-size: 13px; font-weight: 800; color: var(--chakra-cyan); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 8px;">
-        STAGE 3: SHARINGAN SHELF HUNT
-      </div>
-
-      <!-- PROMINENT SCORE CARD -->
-      <div style="background: linear-gradient(135deg, rgba(255,122,24,0.18), rgba(56,217,255,0.18)); border: 2px solid var(--gold-seal); border-radius: 14px; padding: 12px 18px; width: min(94%, 440px); text-align: center; margin-bottom: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.8), 0 0 20px rgba(245,184,61,0.35);">
-        <div style="font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.12em;">
-          CHAKRA ENERGY SCORE
-        </div>
-        <div style="font-family: var(--font-display); font-size: clamp(32px, 8.5vw, 44px); color: var(--gold-seal); text-shadow: 0 0 20px var(--gold-seal); margin: 2px 0;">
-          ⚡ ${this.score} PTS
-        </div>
-        <div style="display: flex; justify-content: space-around; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 6px; margin-top: 4px;">
-          <div>
-            <div style="font-size: 10px; color: rgba(255,255,255,0.6);">MATCHES</div>
-            <div style="font-size: 15px; font-weight: 800; color: var(--chakra-cyan);">${this.baggedCount} / ${this.targetCount}</div>
-          </div>
-          <div>
-            <div style="font-size: 10px; color: rgba(255,255,255,0.6);">TIME BONUS</div>
-            <div style="font-size: 15px; font-weight: 800; color: #FFA450;">+${timeBonus} PTS</div>
-          </div>
-          <div>
-            <div style="font-size: 10px; color: rgba(255,255,255,0.6);">TRIAL RANK</div>
-            <div style="font-size: 15px; font-weight: 800; color: #FFF;">${rank}</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Kakashi Dialogue -->
-      <div class="speech-bubble" style="text-align: center; margin-bottom: 10px;">
-        <span style="color: #A0A0A0;">Kakashi:</span> “Impressive observation. You saw past the flashy sales stickers straight to the silicon.”
-      </div>
-
-      <!-- 3-Point Shinobi Checklist End-Card -->
-      <div style="background: rgba(255,255,255,0.06); border: 2px solid rgba(56,217,255,0.35); border-radius: 12px; padding: 12px 16px; width: min(94%, 440px); text-align: left; margin-bottom: 14px;">
-        <div style="font-size: 11px; font-weight: 800; color: #FF7A18; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; text-align: center;">
-          The 3-Point Shinobi Checklist:
-        </div>
-        <div style="font-size: clamp(14px, 3.8vw, 16px); color: #FFF; line-height: 1.35;">
-          <strong>1) Read the full name:</strong> Core Ultra, not Core.<br/>
-          <strong>2) Find the NPU TOPS number:</strong> 40+ TOPS is the bar for newest AI features.<br/>
-          <strong>3) Ask which AI features run on-device:</strong> Privacy and offline reliability depend on the app.
-        </div>
-      </div>
-
-      <!-- Continue Button -->
-      <button id="stage3-continue-btn" class="seal-btn cyan" style="font-size: clamp(18px, 4.5vw, 22px); padding: 12px 36px; min-height: 52px;">
-        CONTINUE TO BOSS ➔
-      </button>
-    `;
-
-    document.getElementById('app').appendChild(overlay);
-
-    overlay.querySelector('#stage3-continue-btn')?.addEventListener('click', () => {
-      audio.playSealStamp();
-      overlay.style.opacity = '0';
-      overlay.style.transition = 'opacity 0.25s';
-      setTimeout(() => {
-        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-        this.exit();
-        this.onComplete?.();
-      }, 260);
+    let rank = 'Chunin Scout'; let stars = 2;
+    if (this.score >= 50) { rank = 'Jonin Master'; stars = 3; }
+    else if (this.score < 30) { rank = 'Genin Apprentice'; stars = 1; }
+    new MissionCompleteOverlay({
+      stageNum: 'STAGE 3',
+      stageTitle: 'SHARINGAN SHELF HUNT',
+      score: this.score,
+      stars,
+      stats: [
+        { label: 'MATCHES', val: `${this.baggedCount} / ${this.targetCount}`, color: '#38D9FF' },
+        { label: 'TIME BONUS', val: `+${timeBonus} PTS`, color: '#FFA450' },
+        { label: 'TRIAL RANK', val: rank }
+      ],
+      lessonQuote: 'Read the name, check the TOPS, ask what runs on-device.',
+      lessonBody: '1) Core Ultra, not Core. 2) 40+ NPU TOPS. 3) Ask which AI features stay local.',
+      onNext: () => { this.exit(); this.onComplete?.(); },
+      onSkip: () => { this.exit(); this.onComplete?.(); }
     });
+        // end MissionCompleteOverlay
   }
 
   _cleanupControls() {

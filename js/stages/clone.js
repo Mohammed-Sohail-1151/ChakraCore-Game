@@ -20,6 +20,7 @@ import { TASKS } from '../data/tasks.js';
 import { THEME, COLORS } from '../config.js';
 import { state, updateHUD, showSubtitle } from '../main.js';
 import { ShinobiCharacter } from '../ui/character.js';
+import { MissionCompleteOverlay } from '../ui/stage-clear.js';
 
 export class ShadowCloneDefenseStage {
   constructor(onComplete) {
@@ -441,7 +442,7 @@ export class ShadowCloneDefenseStage {
 
     ctx.globalAlpha = 1;
 
-    // 4. Clones at bottom (100 to 120 px diameter discs)
+    // 4. Clones at bottom: Rim-lit clones with a glowing aura
     const cloneRadius = Math.round(Math.min(56, Math.max(46, w * 0.12)));
 
     this.lanes.forEach((lane, idx) => {
@@ -453,46 +454,104 @@ export class ShadowCloneDefenseStage {
       ctx.save();
       ctx.translate(cx, cy);
 
-      // Outer Aura
-      const auraPulse = Math.sin(this.t * 3.5 + idx) * (isJutsu ? 16 : 6);
-      ctx.fillStyle = isJutsu ? '#FFFFFF' : lane.glow;
+      // Layer 1: Multi-ring Glowing Chakra Aura
+      const auraPulse = Math.sin(this.t * 3.5 + idx) * (isJutsu ? 16 : 7);
+      const auraGrad = ctx.createRadialGradient(0, 0, cloneRadius * 0.6, 0, 0, cloneRadius + auraPulse + 18);
+      auraGrad.addColorStop(0, isJutsu ? 'rgba(255,255,255,0.7)' : lane.glow);
+      auraGrad.addColorStop(0.7, lane.color);
+      auraGrad.addColorStop(1, 'transparent');
+      ctx.fillStyle = auraGrad;
       ctx.beginPath();
-      ctx.arc(0, 0, cloneRadius + auraPulse + (pulseVal * 10), 0, Math.PI * 2);
+      ctx.arc(0, 0, cloneRadius + auraPulse + (pulseVal * 12) + 16, 0, Math.PI * 2);
       ctx.fill();
 
-      // NPU Calm Aura note
+      // NPU Calm Stamina Aura note
       if (lane.id === 'npu') {
-        ctx.fillStyle = 'rgba(155, 81, 224, 0.22)';
+        ctx.fillStyle = 'rgba(155, 81, 224, 0.28)';
         ctx.beginPath();
-        ctx.arc(0, 0, cloneRadius + 14, 0, Math.PI * 2);
+        ctx.arc(0, 0, cloneRadius + 20, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Clone Disc
-      ctx.fillStyle = '#0A0E1F';
+      // Layer 2: Clone Disc Background with Dark Ink Depth
+      const discGrad = ctx.createRadialGradient(0, -cloneRadius * 0.3, 4, 0, 0, cloneRadius);
+      discGrad.addColorStop(0, '#1E1235');
+      discGrad.addColorStop(1, '#0A0614');
+      ctx.fillStyle = discGrad;
       ctx.beginPath();
       ctx.arc(0, 0, cloneRadius, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = lane.color;
-      ctx.lineWidth = 3.5;
+
+      // Layer 3: Metallic Paper Outer Border
+      ctx.strokeStyle = isJutsu ? '#FFF' : lane.color;
+      ctx.lineWidth = isJutsu ? 4.5 : 3.5;
+      ctx.shadowColor = lane.color;
+      ctx.shadowBlur = isJutsu ? 24 : 12;
       ctx.stroke();
 
-      // Shinobi Silhouette inside
-      ctx.fillStyle = lane.color;
+      // Layer 4: Rim-lit Shinobi Clone Silhouette
+      ctx.save();
       ctx.beginPath();
-      ctx.arc(0, -cloneRadius * 0.22, cloneRadius * 0.32, 0, Math.PI * 2);
+      ctx.arc(0, 0, cloneRadius - 3, 0, Math.PI * 2);
+      ctx.clip();
+
+      // Torso / shoulders
+      ctx.fillStyle = '#100B1E';
+      ctx.beginPath();
+      ctx.ellipse(0, cloneRadius * 0.72, cloneRadius * 0.7, cloneRadius * 0.45, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Headband metal
-      ctx.fillStyle = '#E6E6E6';
-      ctx.fillRect(-cloneRadius * 0.3, -cloneRadius * 0.32, cloneRadius * 0.6, 6);
+      // Right-side warm orange rim lighting
+      ctx.strokeStyle = '#FFA450';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(0, cloneRadius * 0.72, cloneRadius * 0.7, -0.4, 0.8);
+      ctx.stroke();
 
-      // Clone Name: 26px bold
+      // Left-side cyan rim lighting
+      ctx.strokeStyle = '#38D9FF';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(0, cloneRadius * 0.72, cloneRadius * 0.7, Math.PI * 0.6, Math.PI * 1.1);
+      ctx.stroke();
+
+      // Head silhouette
+      ctx.fillStyle = lane.color;
+      ctx.beginPath();
+      ctx.arc(0, -cloneRadius * 0.18, cloneRadius * 0.32, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Rim light around head
+      ctx.strokeStyle = '#FFD269';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(0, -cloneRadius * 0.18, cloneRadius * 0.32, -0.8, 1.2);
+      ctx.stroke();
+
+      // Shinobi Headband Metal Plate
+      ctx.fillStyle = '#EAEAEA';
+      ctx.fillRect(-cloneRadius * 0.3, -cloneRadius * 0.28, cloneRadius * 0.6, 6);
+      ctx.strokeStyle = '#333';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(-cloneRadius * 0.3, -cloneRadius * 0.28, cloneRadius * 0.6, 6);
+
+      // Original Spiral-Wave Center Emblem on Headband
+      ctx.strokeStyle = lane.color;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(0, -cloneRadius * 0.28 + 3, 2, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.restore();
+
+      // Clone Name Label: min 20px bold display type
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 8;
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = `bold 24px 'Rajdhani', sans-serif`;
+      ctx.font = `bold 22px var(--font-ui), sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(lane.name, 0, cloneRadius * 0.36);
+      ctx.fillText(lane.name, 0, cloneRadius * 0.38);
 
       ctx.restore();
     });
@@ -501,10 +560,10 @@ export class ShadowCloneDefenseStage {
     if (this.combo >= 2) {
       ctx.save();
       ctx.textAlign = 'center';
-      ctx.font = `bold clamp(22px, 5.5vw, 28px) var(--font-display), sans-serif`;
+      ctx.font = `bold clamp(24px, 5.5vw, 30px) var(--font-display), sans-serif`;
       ctx.fillStyle = COLORS.goldSeal;
       ctx.shadowColor = COLORS.flameOrange;
-      ctx.shadowBlur = 12;
+      ctx.shadowBlur = 14;
       const mult = Math.min(4, Math.floor(this.combo / 2) + 1);
       ctx.fillText(`${this.combo} STRIKE COMBO! (x${mult})`, w / 2, 78);
       ctx.restore();
@@ -522,101 +581,47 @@ export class ShadowCloneDefenseStage {
       this.feedbackBanner.className = '';
     }
 
-    audio.playTaiko();
-    audio.playVictoryBeat();
-    shake.trigger(12, 0.5);
-
     state.stagesCleared = Math.max(state.stagesCleared, 1);
     updateHUD(0.25, 1);
 
-    // Show Stage 1 Victory Beat WITH PROMINENT SCORE DISPLAY
+    // Show Stage 1 Mission Complete Screen
     this._showVictoryBeat();
   }
 
   _showVictoryBeat() {
-    const overlay = document.createElement('div');
-    overlay.id = 'stage-victory-beat';
-    overlay.style.cssText = `
-      position: absolute; inset: 0; z-index: var(--z-overlay);
-      background: rgba(10, 14, 31, 0.94); backdrop-filter: blur(8px);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: clamp(14px, 3.5vw, 28px); animation: fadeIn 0.35s ease-out;
-    `;
-
-    // Compute rank
+    // Compute rank and stars
     let rank = 'Chunin Scout';
-    if (this.score >= 80) rank = 'Jonin Master';
-    else if (this.score < 50) rank = 'Genin Apprentice';
+    let stars = 2;
+    if (this.score >= 80) {
+      rank = 'Jonin Master';
+      stars = 3;
+    } else if (this.score < 50) {
+      rank = 'Genin Apprentice';
+      stars = 1;
+    }
 
-    overlay.innerHTML = `
-      <!-- CLEARED Stamp with Easing & Overshoot -->
-      <div class="stage-cleared" style="margin-bottom: 2px;">
-        CLEARED!
-      </div>
-      <div style="font-size: 13px; font-weight: 800; color: var(--chakra-cyan); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 10px;">
-        STAGE 1: SHADOW CLONE DEFENSE
-      </div>
-
-      <!-- PROMINENT CHAKRA SCORE DISPLAY (User Fix) -->
-      <div style="background: linear-gradient(135deg, rgba(255,122,24,0.18), rgba(56,217,255,0.18)); border: 2px solid var(--gold-seal); border-radius: 14px; padding: 14px 20px; width: min(94%, 440px); text-align: center; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.8), 0 0 20px rgba(245,184,61,0.35);">
-        <div style="font-size: 12px; font-weight: 800; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.12em;">
-          CHAKRA ENERGY SCORE
-        </div>
-        <div style="font-family: var(--font-display); font-size: clamp(34px, 9vw, 46px); color: var(--gold-seal); text-shadow: 0 0 20px var(--gold-seal); margin: 2px 0;">
-          ⚡ ${this.score} PTS
-        </div>
-        <div style="display: flex; justify-content: space-around; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 8px; margin-top: 6px;">
-          <div>
-            <div style="font-size: 11px; color: rgba(255,255,255,0.6);">ACCURACY</div>
-            <div style="font-size: 16px; font-weight: 800; color: #FFF;">${this.tasksCorrect} / ${this.totalTasks}</div>
-          </div>
-          <div>
-            <div style="font-size: 11px; color: rgba(255,255,255,0.6);">MAX STREAK</div>
-            <div style="font-size: 16px; font-weight: 800; color: var(--chakra-cyan);">${this.maxCombo}x</div>
-          </div>
-          <div>
-            <div style="font-size: 11px; color: rgba(255,255,255,0.6);">TRIAL RANK</div>
-            <div style="font-size: 16px; font-weight: 800; color: #FFA450;">${rank}</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Character Speech Bubble (Paper-Scroll style) -->
-      <div class="speech-bubble" style="text-align: center; margin-bottom: 12px;">
-        <span style="color: #D9531E;">Naruto:</span> “Outstanding! You gathered ${this.score} Chakra Energy! Each engine proved its worth.”
-      </div>
-
-      <!-- End-Card Lesson (Min 20px per spec) -->
-      <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(56,217,255,0.3); border-radius: 12px; padding: 12px 16px; width: min(94%, 440px); text-align: center; margin-bottom: 16px;">
-        <div style="font-size: 12px; font-weight: 800; color: #FF7A18; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px;">
-          Shinobi Lesson:
-        </div>
-        <div style="font-size: clamp(18px, 4.6vw, 22px); font-weight: 800; color: #FFFFFF; line-height: 1.25; margin-bottom: 6px;">
-          “Three engines, three jobs. An AI PC shares the work.”
-        </div>
-        <p style="font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.35; margin: 0;">
-          CPU for quick low-delay work; GPU for graphics; NPU for steady sustained AI at low power. Apps choose where work runs.
-        </p>
-      </div>
-
-      <!-- Continue Button -->
-      <button id="stage1-continue-btn" class="seal-btn cyan" style="font-size: clamp(18px, 4.5vw, 22px); padding: 12px 36px; min-height: 52px;">
-        CONTINUE ➔
-      </button>
-    `;
-
-    document.getElementById('app').appendChild(overlay);
-
-    overlay.querySelector('#stage1-continue-btn')?.addEventListener('click', () => {
-      audio.playSealStamp();
-      overlay.style.opacity = '0';
-      overlay.style.transition = 'opacity 0.25s';
-      setTimeout(() => {
-        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    new MissionCompleteOverlay({
+      stageNum: 'STAGE 1',
+      stageTitle: 'SHADOW CLONE DEFENSE',
+      score: this.score,
+      stars: stars,
+      stats: [
+        { label: 'ACCURACY', val: `${this.tasksCorrect} / ${this.totalTasks}` },
+        { label: 'MAX STREAK', val: `${this.maxCombo}x`, color: '#38D9FF' },
+        { label: 'TRIAL RANK', val: rank, color: '#FFA450' }
+      ],
+      lessonQuote: 'Three engines, three jobs. An AI PC shares the work.',
+      lessonBody: 'CPU for quick reflex tasks; GPU for visual creation and gaming; NPU for steady sustained AI workloads at low power.',
+      onNext: () => {
         this.exit();
         this.onComplete?.();
-      }, 260);
+      },
+      onSkip: () => {
+        this.exit();
+        this.onComplete?.();
+      }
     });
+  }
   }
 
   _cleanupControls() {

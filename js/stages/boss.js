@@ -1,4 +1,4 @@
-// ============================================================
+﻿// ============================================================
 //  CHAKRA CORE – boss.js
 //  Section 6: Stage 4 – Boss: Illusion of the Shiny Box (~30s)
 //
@@ -8,6 +8,8 @@
 //  - Sphere grows, vibrates, and plays rising-pitch charge hum
 //  - Green sweet-spot ring: Release inside zone to strike!
 //  - 3 strikes crack the illusion and reveal the 3 checklist items
+// reskin: MissionCompleteOverlay
+import { MissionCompleteOverlay } from '../ui/stage-clear.js';
 //  - Miss = fizzles with smoke puff, no fail state, try again
 //  - 3rd strike shatters the shiny box into glass shards with 0.6s slow-mo!
 // ============================================================
@@ -491,82 +493,25 @@ export class BossStage {
 
   _showVictoryBeat() {
     const rankInfo = getRank(state.score || 0, state.maxScore || 300);
-    const overlay = document.createElement('div');
-    overlay.id = 'boss-victory-beat';
-    overlay.style.cssText = `
-      position: absolute; inset: 0; z-index: var(--z-overlay);
-      background: rgba(10, 14, 31, 0.95); backdrop-filter: blur(8px);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: clamp(14px, 3.5vw, 28px); animation: fadeIn 0.35s ease-out;
-    `;
-
-    overlay.innerHTML = `
-      <div class="stage-cleared" style="margin-bottom: 2px;">
-        CLEARED!
-      </div>
-      <div style="font-size: 13px; font-weight: 800; color: var(--chakra-cyan); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 8px;">
-        BOSS SHATTERED: ILLUSION OF THE SHINY BOX
-      </div>
-
-      <!-- PROMINENT SCORE CARD -->
-      <div style="background: linear-gradient(135deg, rgba(255,122,24,0.18), rgba(56,217,255,0.18)); border: 2px solid var(--gold-seal); border-radius: 14px; padding: 12px 18px; width: min(94%, 440px); text-align: center; margin-bottom: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.8), 0 0 20px rgba(245,184,61,0.35);">
-        <div style="font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.12em;">
-          TOTAL CHAKRA SCORE
-        </div>
-        <div style="font-family: var(--font-display); font-size: clamp(34px, 9vw, 46px); color: var(--gold-seal); text-shadow: 0 0 20px var(--gold-seal); margin: 2px 0;">
-          ⚡ ${state.score} PTS
-        </div>
-        <div style="display: flex; justify-content: space-around; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 6px; margin-top: 4px;">
-          <div>
-            <div style="font-size: 10px; color: rgba(255,255,255,0.6);">TRIALS WON</div>
-            <div style="font-size: 16px; font-weight: 800; color: var(--chakra-cyan);">4 / 4</div>
-          </div>
-          <div>
-            <div style="font-size: 10px; color: rgba(255,255,255,0.6);">STRIKES</div>
-            <div style="font-size: 16px; font-weight: 800; color: #FFA450;">3 Perfect</div>
-          </div>
-          <div>
-            <div style="font-size: 10px; color: rgba(255,255,255,0.6);">FINAL RANK</div>
-            <div style="font-size: 16px; font-weight: 800; color: #FFF;">${rankInfo.rank} (${rankInfo.rankEmoji})</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sasuke Speech Bubble -->
-      <div class="speech-bubble" style="text-align: center; margin-bottom: 10px;">
-        <span style="color: #0071C5;">Sasuke:</span> “Not bad, apprentice. You shattered the illusion. Now receive your Scroll of Destiny.”
-      </div>
-
-      <!-- Recap Card -->
-      <div style="background: rgba(255,255,255,0.06); border: 2px solid rgba(56,217,255,0.35); border-radius: 12px; padding: 10px 16px; width: min(94%, 440px); text-align: left; margin-bottom: 14px;">
-        <div style="font-size: 11px; font-weight: 800; color: #FF7A18; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; text-align: center;">
-          Checked & Broken:
-        </div>
-        <div style="font-size: clamp(13px, 3.6vw, 15px); color: #FFF; line-height: 1.35;">
-          ✓ <strong>1. Processor:</strong> Core Ultra over Core<br/>
-          ✓ <strong>2. NPU:</strong> 40+ TOPS minimum for Copilot+ AI features<br/>
-          ✓ <strong>3. On-Device:</strong> Tested local capability without internet
-        </div>
-      </div>
-
-      <!-- Unroll Scroll of Destiny Button -->
-      <button id="boss-unroll-btn" class="seal-btn" style="font-size: clamp(18px, 4.5vw, 22px); padding: 12px 34px; min-height: 52px;">
-        📜 UNROLL SCROLL OF DESTINY ➔
-      </button>
-    `;
-
-    document.getElementById('app').appendChild(overlay);
-
-    overlay.querySelector('#boss-unroll-btn')?.addEventListener('click', () => {
-      audio.playSealStamp();
-      overlay.style.opacity = '0';
-      overlay.style.transition = 'opacity 0.25s';
-      setTimeout(() => {
-        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-        this.exit();
-        this.onComplete?.();
-      }, 260);
+    let stars = 2;
+    if ((state.score || 0) >= 240) stars = 3;
+    else if ((state.score || 0) < 150) stars = 1;
+    new MissionCompleteOverlay({
+      stageNum: 'BOSS STAGE',
+      stageTitle: 'ILLUSION SHATTERED',
+      score: state.score || 0,
+      stars,
+      stats: [
+        { label: 'TRIALS WON', val: '4 / 4', color: '#38D9FF' },
+        { label: 'STRIKES', val: '3 Perfect', color: '#FFA450' },
+        { label: 'FINAL RANK', val: `${rankInfo.rank} ${rankInfo.rankEmoji}` }
+      ],
+      lessonQuote: 'You shattered the illusion. The scroll of destiny awaits.',
+      lessonBody: '✓ Core Ultra over Core. ✓ 40+ TOPS for Copilot+ AI. ✓ On-device capability tested.',
+      onNext: () => { this.exit(); this.onComplete?.(); },
+      onSkip: () => { this.exit(); this.onComplete?.(); }
     });
+        // end MissionCompleteOverlay
   }
 
   _cleanupControls() {

@@ -61,6 +61,17 @@ class Engine {
     this._loop(0);
   }
 
+  togglePause (forceState = null) {
+    if (typeof forceState === 'boolean') {
+      this._paused = forceState;
+    } else {
+      this._paused = !this._paused;
+    }
+    if (!this._paused) this._lastTs = performance.now();
+    return this._paused;
+  }
+  get isPaused () { return this._paused; }
+
   /* ---------- scene management ---------- */
   push (scene) { this._scenes.push(scene); }
   pop  ()      { return this._scenes.pop(); }
