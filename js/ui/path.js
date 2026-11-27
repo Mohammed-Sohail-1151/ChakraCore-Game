@@ -41,7 +41,7 @@ export class PathSelectScene {
       background: radial-gradient(circle at 50% 28%, #2A1244 0%, #180D2B 65%, #080511 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
       padding: max(env(safe-area-inset-top), 20px) clamp(12px, 3vw, 20px) max(env(safe-area-inset-bottom), 24px);
-      overflow-y: auto; -webkit-overflow-scrolling: touch;
+      overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
       animation: fadeIn 0.4s ease-out; box-sizing: border-box;
     `;
 
@@ -71,13 +71,14 @@ export class PathSelectScene {
       btn.dataset.id = p.id;
       btn.setAttribute('aria-pressed', p.id === this.selectedPath ? 'true' : 'false');
       btn.style.cssText = `
-        display: flex; align-items: center; gap: 8px; padding: 10px 10px; box-sizing: border-box; width: 100%;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 4px; padding: 10px 8px; box-sizing: border-box; width: 100%;
         background: ${p.id === this.selectedPath ? 'linear-gradient(180deg, rgba(255, 122, 24, 0.35), rgba(120, 35, 5, 0.5))' : 'rgba(24, 13, 40, 0.7)'};
         border: 2px solid ${p.id === this.selectedPath ? 'var(--gold-seal)' : 'rgba(245, 184, 61, 0.35)'};
         box-shadow: ${p.id === this.selectedPath ? '0 0 18px rgba(255,122,24,0.6)' : 'none'};
         border-radius: var(--radius-md); color: #FFF; cursor: pointer;
-        font-family: var(--font-ui); font-size: clamp(17px, 4vw, 20px); font-weight: 800;
-        transition: all 0.2s; min-height: 52px; text-align: left;
+        font-family: var(--font-ui); font-size: clamp(16px, 3.8vw, 19px); font-weight: 800;
+        transition: all 0.2s; min-height: 60px; text-align: center;
       `;
       btn.innerHTML = `<span style="font-size: 24px;">${p.icon}</span> <span>${p.label}</span>`;
       btn.addEventListener('click', () => {

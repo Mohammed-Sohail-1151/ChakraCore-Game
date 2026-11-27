@@ -63,7 +63,7 @@ export class BriefingScroll {
           </svg>
         </div>
 
-        <div style="font-family: var(--font-ui); font-size: 20px; font-weight: 800; color: #8B4513; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px;">
+        <div style="font-family: var(--font-ui); font-size: 20px; font-weight: 800; color: #8B4513; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; padding-right: 56px;">
           📜 MISSION BRIEFING • ${this.opts.stageNum}
         </div>
 
