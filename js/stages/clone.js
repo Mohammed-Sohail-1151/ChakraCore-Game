@@ -622,7 +622,6 @@ export class ShadowCloneDefenseStage {
       }
     });
   }
-  }
 
   _cleanupControls() {
     this._unbindPDown?.();

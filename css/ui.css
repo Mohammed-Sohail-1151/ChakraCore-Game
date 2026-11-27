@@ -1081,7 +1081,59 @@ html, body {
 /* (hit area already expanded via .hud-btn::before inset in the main .hud-btn rule above) */
 
 /* ---------- Character sprites on small screens: push down, scale down ---------- */
-@media (max-width: 430px) {
+@media (max-width: 480px) {
+  #hud {
+    padding: max(env(safe-area-inset-top), 6px) max(env(safe-area-inset-right), 8px) 6px max(env(safe-area-inset-left), 8px);
+    gap: 4px;
+  }
+  .hud-profile-frame {
+    gap: 6px;
+    padding: 2px 8px 2px 2px;
+  }
+  .hud-avatar-box {
+    width: 36px;
+    height: 36px;
+  }
+  .hud-stat-col {
+    min-width: 55px;
+    max-width: 90px;
+    gap: 2px;
+  }
+  .hud-hero-name {
+    font-size: 15px;
+  }
+  .hud-rank-label {
+    display: none;
+  }
+  #chakra-bar-wrap {
+    height: 7px;
+  }
+  .stage-counter-pill {
+    padding: 4px 8px;
+    gap: 3px;
+    font-size: 15px;
+  }
+  .stage-counter-pill .pill-prefix,
+  .stage-counter-pill .pill-divider,
+  .stage-counter-pill .pill-total {
+    font-size: 13px;
+  }
+  .stage-counter-pill .pill-num {
+    font-size: 15px;
+  }
+  .stage-counter-pill .pill-sep,
+  .stage-counter-pill .pill-title {
+    display: none;
+  }
+  #hud-controls {
+    gap: 4px;
+  }
+  .hud-seal-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
   .shinobi-char-wrap.pos-top-left,
   .shinobi-char-wrap.pos-top-right {
     top: 90px !important;   /* below HUD + a bit of breathing room */
@@ -1115,4 +1167,35 @@ html, body {
   .stage-clone-btn .btn-name { font-size: 20px; }
   .stage-clone-btn .btn-sub { font-size: 20px; }
   .stage-clone-btn .btn-tag { display: none; }
+
+  #awaken-screen {
+    gap: 8px;
+    padding: 10px 16px;
+  }
+  #awaken-seal-ring {
+    width: 64px;
+    height: 64px;
+  }
+  #awaken-seal-ring svg {
+    width: 34px;
+    height: 34px;
+  }
+  #awaken-title {
+    font-size: clamp(20px, 4.5vh, 26px);
+    margin: 0;
+  }
+  #awaken-btn {
+    min-height: 46px;
+    padding: 8px 26px;
+  }
+  #quick-mode-link {
+    position: static;
+    transform: none;
+    bottom: auto;
+    left: auto;
+    margin-top: 4px;
+    min-height: 40px;
+    font-size: 16px;
+    padding: 4px 16px;
+  }
 }
