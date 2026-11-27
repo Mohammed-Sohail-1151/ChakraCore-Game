@@ -199,7 +199,7 @@ export class ShinobiCharacter {
 
   _getCharName () {
     const c = THEME.characters[this.charId];
-    return c ? c.name : 'Ren';
+    return c ? c.name : 'Naruto';
   }
 
   _getClanColor () {

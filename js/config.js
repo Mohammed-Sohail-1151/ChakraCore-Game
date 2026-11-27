@@ -17,10 +17,10 @@ export const THEME = {
   },
 
   characters: {
-    nar:  { name: 'Ren',        title: 'Shinobi Apprentice', color: '#FF7A18', accentColor: '#00A896', portrait: 'assets/art/portrait_hero.webp' },
-    kak:  { name: 'Master Jin', title: 'Lightning Sensei',   color: '#8892B0', accentColor: '#38D9FF', portrait: 'assets/art/portrait_sensei.webp' },
-    shi:  { name: 'Master Kyo', title: 'Tactical Mentor',    color: '#4E8752', accentColor: '#F5B83D', portrait: 'assets/art/portrait_mentor.webp' },
-    sas:  { name: 'Ryuto',      title: 'Arc Prodigy',        color: '#2B4C7E', accentColor: '#E63946', portrait: 'assets/art/portrait_rival.webp' },
+    nar:  { name: 'Naruto',    title: 'Shinobi Hero',       color: '#FF7A18', accentColor: '#00A896', portrait: 'assets/art/portrait_hero.webp' },
+    kak:  { name: 'Kakashi',   title: 'Copy Ninja Sensei',  color: '#8892B0', accentColor: '#38D9FF', portrait: 'assets/art/portrait_sensei.webp' },
+    shi:  { name: 'Shikamaru', title: 'Tactical Shadow',    color: '#4E8752', accentColor: '#F5B83D', portrait: 'assets/art/portrait_mentor.webp' },
+    sas:  { name: 'Madara',    title: 'Final Boss',         color: '#2B4C7E', accentColor: '#E63946', portrait: 'assets/art/portrait_rival.webp' },
   },
 
   paths: [

@@ -304,7 +304,7 @@ function showBriefingBoss() {
     title:    'Illusion of the Shiny Box',
     goal:     'Hold anywhere (or the charge button) to charge the Chakra Sphere. Release in the green zone to strike!',
     rule:     'Land 3 precision strikes to shatter the giant shiny box illusion and reveal the true checklist.',
-    tip:      'Sasuke: "Don\'t be dazzled by the flash. Break the illusion!"',
+    tip:      'Madara: "Don\'t be dazzled by the flash. Break the illusion!"',
     onStart: async () => {
       await kunaiSlashTransition(550);
       startBossStage();

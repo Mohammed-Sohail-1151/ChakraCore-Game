@@ -71,9 +71,9 @@ export class BossStage {
     // Original SVG Shinobi Character (Sasuke)
     this.char = new ShinobiCharacter({ charId: 'sas', position: 'top-left', scale: 0.75 });
 
-    // Sasuke opening dialogue
+    // Madara opening dialogue
     setTimeout(() => {
-      this._showBanner("Sasuke: Don't be dazzled by the flash.", false, 3200);
+      this._showBanner("Madara: Don't be dazzled by the flash.", false, 3200);
       this.char.say('sas_boss', 3200);
     }, 400);
 
