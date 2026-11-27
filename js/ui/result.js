@@ -440,12 +440,19 @@ export class ScrollOfDestinyScene {
       link.click();
       document.body.removeChild(link);
 
-      // Toast feedback
-      const toast = document.getElementById('destiny-toast');
-      if (toast) {
-        toast.style.opacity = '1';
-        setTimeout(() => { toast.style.opacity = '0'; }, 2800);
+      // Toast feedback appended directly to #app for guaranteed visibility
+      let toast = document.getElementById('destiny-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'destiny-toast';
+        toast.className = 'destiny-toast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        toast.textContent = '✓ Scroll of Destiny saved as image!';
+        document.getElementById('app').appendChild(toast);
       }
+      toast.style.opacity = '1';
+      setTimeout(() => { if (toast) toast.style.opacity = '0'; }, 3000);
     } catch (err) {
       console.warn('Scroll image export error:', err);
     }

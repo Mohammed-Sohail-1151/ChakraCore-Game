@@ -504,7 +504,7 @@ export class BossStage {
       stats: [
         { label: 'TRIALS WON', val: '4 / 4', color: '#38D9FF' },
         { label: 'STRIKES', val: '3 Perfect', color: '#FFA450' },
-        { label: 'FINAL RANK', val: `${rankInfo.rank} ${rankInfo.rankEmoji}` }
+        { label: 'FINAL RANK', val: `${rankInfo.rank} ${rankInfo.emoji || ''}`.trim() }
       ],
       lessonQuote: 'You shattered the illusion. The scroll of destiny awaits.',
       lessonBody: '✓ Core Ultra over Core. ✓ 40+ TOPS for Copilot+ AI. ✓ On-device capability tested.',
