@@ -337,6 +337,7 @@ function startScrollOfDestiny() {
   });
   engine.replace(destiny);
 }
+window.__startScrollOfDestiny = startScrollOfDestiny;
 
 /* ---------- Main init ---------- */
 async function main () {
