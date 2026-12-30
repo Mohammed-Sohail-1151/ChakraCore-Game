@@ -1,5 +1,11 @@
 # CHAKRA CORE: The Shinobi Trial of the AI PC
 
+**Play Live Now (Open Anytime):**
+- **GitHub Pages:** [https://mohammed-sohail-1151.github.io/ChakraCore-Game/](https://mohammed-sohail-1151.github.io/ChakraCore-Game/)
+- **Netlify Mirror:** [https://chimerical-douhua-727109.netlify.app](https://chimerical-douhua-727109.netlify.app)
+
+> Tip: Works on both desktop and mobile browsers — no install, login, or build step required.
+
 **Intel x CMRIT 1 Million Minds – Fan-made Competition Demo**
 
 A polished, anime-inspired web game teaching Gen-Z retail shoppers how to choose the right Intel AI PC. Play time: 2.5–3 minutes.
